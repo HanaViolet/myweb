@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-11-29T22:41:08.157Z",
+  "updatedAt": "2026-12-02T13:51:05.592Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,8 +15,8 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 48,
-    "allTimeMinutes": 132468,
+    "weeklyMinutes": 241,
+    "allTimeMinutes": 132670,
     "available": true,
     "source": "netease-listen-data",
     "endpoints": {
@@ -31,7 +31,7 @@
       "allTime": {
         "path": "totalDuration",
         "unit": "seconds",
-        "rawValue": 7948126
+        "rawValue": 7960225
       }
     },
     "validation": {
@@ -56,39 +56,6 @@
     },
     {
       "rank": 2,
-      "songId": 2123807718,
-      "title": "Color Your Night",
-      "alias": "染上夜色",
-      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
-      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
-      "durationMs": 227240,
-      "playCount": 0,
-      "score": 45
-    },
-    {
-      "rank": 3,
-      "songId": 1966162262,
-      "title": "未定",
-      "alias": "Mitei",
-      "artist": "chilldspot",
-      "album": "ingredients",
-      "durationMs": 200248,
-      "playCount": 0,
-      "score": 27
-    },
-    {
-      "rank": 4,
-      "songId": 1293886117,
-      "title": "年少有为",
-      "alias": "",
-      "artist": "李荣浩",
-      "album": "耳朵",
-      "durationMs": 279196,
-      "playCount": 0,
-      "score": 27
-    },
-    {
-      "rank": 5,
       "songId": 482999696,
       "title": "夏至未至",
       "alias": "电视剧《夏至未至》同名主题曲",
@@ -96,54 +63,21 @@
       "album": "夏至未至 影视原声带",
       "durationMs": 284000,
       "playCount": 0,
-      "score": 18
+      "score": 53
     },
     {
-      "rank": 6,
-      "songId": 3400023088,
-      "title": "パドドゥ",
-      "alias": "双人舞",
-      "artist": "ヨルシカ",
-      "album": "幻燈",
-      "durationMs": 262188,
+      "rank": 3,
+      "songId": 2123807718,
+      "title": "Color Your Night",
+      "alias": "染上夜色",
+      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
+      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
+      "durationMs": 227240,
       "playCount": 0,
-      "score": 18
+      "score": 46
     },
     {
-      "rank": 7,
-      "songId": 3355479296,
-      "title": "ヒッチコック (Re-Recording)",
-      "alias": "希区柯克",
-      "artist": "ヨルシカ",
-      "album": "二人称",
-      "durationMs": 225144,
-      "playCount": 0,
-      "score": 18
-    },
-    {
-      "rank": 8,
-      "songId": 32619064,
-      "title": "年轮",
-      "alias": "电视剧《花千骨》插曲",
-      "artist": "张碧晨",
-      "album": "花千骨 电视原声带",
-      "durationMs": 274504,
-      "playCount": 0,
-      "score": 18
-    },
-    {
-      "rank": 9,
-      "songId": 2695154034,
-      "title": "UP",
-      "alias": "",
-      "artist": "chilldspot",
-      "album": "UP",
-      "durationMs": 215467,
-      "playCount": 0,
-      "score": 18
-    },
-    {
-      "rank": 10,
+      "rank": 4,
       "songId": 2652412440,
       "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
       "alias": "",
@@ -151,7 +85,73 @@
       "album": "《喜羊羊与灰太狼》音乐原声带合辑",
       "durationMs": 187005,
       "playCount": 0,
-      "score": 18
+      "score": 38
+    },
+    {
+      "rank": 5,
+      "songId": 2022402988,
+      "title": "Venus Flytrap feat. 佐藤千亜妃",
+      "alias": "捕蝇草",
+      "artist": "春野 / 佐藤千亜妃",
+      "album": "Venus Flytrap feat. 佐藤千亜妃",
+      "durationMs": 225419,
+      "playCount": 0,
+      "score": 23
+    },
+    {
+      "rank": 6,
+      "songId": 1966162262,
+      "title": "未定",
+      "alias": "Mitei",
+      "artist": "chilldspot",
+      "album": "ingredients",
+      "durationMs": 200248,
+      "playCount": 0,
+      "score": 23
+    },
+    {
+      "rank": 7,
+      "songId": 3447749509,
+      "title": "雲を抜け風下へ私だけ",
+      "alias": "TV动画《药屋少女的呢喃 第三季》片头曲",
+      "artist": "ヨルシカ",
+      "album": "雲を抜け風下へ私だけ",
+      "durationMs": 238398,
+      "playCount": 0,
+      "score": 15
+    },
+    {
+      "rank": 8,
+      "songId": 3319483197,
+      "title": "DARMA GRAND PRIX",
+      "alias": "",
+      "artist": "ヨルシカ",
+      "album": "DARMA GRAND PRIX",
+      "durationMs": 259866,
+      "playCount": 0,
+      "score": 15
+    },
+    {
+      "rank": 9,
+      "songId": 32619064,
+      "title": "年轮",
+      "alias": "电视剧《花千骨》插曲",
+      "artist": "张碧晨",
+      "album": "花千骨 电视原声带",
+      "durationMs": 274504,
+      "playCount": 0,
+      "score": 15
+    },
+    {
+      "rank": 10,
+      "songId": 2695154034,
+      "title": "UP",
+      "alias": "",
+      "artist": "chilldspot",
+      "album": "UP",
+      "durationMs": 215467,
+      "playCount": 0,
+      "score": 15
     },
     {
       "rank": 11,
@@ -162,21 +162,10 @@
       "album": "はいよろこんで",
       "durationMs": 161632,
       "playCount": 0,
-      "score": 18
+      "score": 15
     },
     {
       "rank": 12,
-      "songId": 2022402988,
-      "title": "Venus Flytrap feat. 佐藤千亜妃",
-      "alias": "捕蝇草",
-      "artist": "春野 / 佐藤千亜妃",
-      "album": "Venus Flytrap feat. 佐藤千亜妃",
-      "durationMs": 225419,
-      "playCount": 0,
-      "score": 18
-    },
-    {
-      "rank": 13,
       "songId": 1961279178,
       "title": "ブレーメン",
       "alias": "不莱梅 Bremen",
@@ -184,7 +173,18 @@
       "album": "ブレーメン",
       "durationMs": 274957,
       "playCount": 0,
-      "score": 18
+      "score": 15
+    },
+    {
+      "rank": 13,
+      "songId": 1487445030,
+      "title": "Midnight Call",
+      "alias": "",
+      "artist": "ぜったくん / kojikoji",
+      "album": "Midnight Call",
+      "durationMs": 210341,
+      "playCount": 0,
+      "score": 15
     },
     {
       "rank": 14,
@@ -195,40 +195,40 @@
       "album": "思想犯",
       "durationMs": 252056,
       "playCount": 0,
-      "score": 18
+      "score": 15
     },
     {
       "rank": 15,
-      "songId": 769651,
-      "title": "Standing Bird",
+      "songId": 1293886117,
+      "title": "年少有为",
       "alias": "",
-      "artist": "LOVE PSYCHEDELICO",
-      "album": "This is LOVE PSYCHEDELICO",
-      "durationMs": 300973,
+      "artist": "李荣浩",
+      "album": "耳朵",
+      "durationMs": 279196,
       "playCount": 0,
-      "score": 9
+      "score": 15
     },
     {
       "rank": 16,
-      "songId": 740558,
-      "title": "今晩はお月さん",
-      "alias": "今晚月色真好",
-      "artist": "ハンバート ハンバート",
-      "album": "今晩はお月さん",
-      "durationMs": 224522,
+      "songId": 85571,
+      "title": "我们俩",
+      "alias": "",
+      "artist": "郭顶",
+      "album": "微微",
+      "durationMs": 193600,
       "playCount": 0,
-      "score": 9
+      "score": 7
     },
     {
       "rank": 17,
-      "songId": 672188,
-      "title": "You",
-      "alias": "广播剧《寒蝉鸣泣之时》片尾曲",
-      "artist": "雪野五月",
-      "album": "You",
-      "durationMs": 248840,
+      "songId": 557581315,
+      "title": "ヒッチコック",
+      "alias": "希区柯克 Hitchcock",
+      "artist": "ヨルシカ",
+      "album": "負け犬にアンコールはいらない",
+      "durationMs": 222813,
       "playCount": 0,
-      "score": 9
+      "score": 7
     },
     {
       "rank": 18,
@@ -239,7 +239,7 @@
       "album": "彼はきっと魔法を使う。",
       "durationMs": 216061,
       "playCount": 0,
-      "score": 9
+      "score": 7
     },
     {
       "rank": 19,
@@ -250,18 +250,18 @@
       "album": "そばにいるね",
       "durationMs": 304906,
       "playCount": 0,
-      "score": 9
+      "score": 7
     },
     {
       "rank": 20,
-      "songId": 518686034,
-      "title": "戒烟",
+      "songId": 553755659,
+      "title": "可不可以",
       "alias": "",
-      "artist": "李荣浩",
-      "album": "戒烟",
-      "durationMs": 293875,
+      "artist": "张紫豪",
+      "album": "可不可以",
+      "durationMs": 240889,
       "playCount": 0,
-      "score": 9
+      "score": 7
     }
   ],
   "allTime": [
@@ -285,7 +285,7 @@
       "album": "踊り子",
       "durationMs": 230109,
       "playCount": 0,
-      "score": 83
+      "score": 82
     },
     {
       "rank": 3,
