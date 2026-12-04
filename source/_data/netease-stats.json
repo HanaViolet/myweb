@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-02T13:51:05.592Z",
+  "updatedAt": "2026-12-04T23:13:50.759Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,8 +15,8 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 241,
-    "allTimeMinutes": 132670,
+    "weeklyMinutes": 319,
+    "allTimeMinutes": 132790,
     "available": true,
     "source": "netease-listen-data",
     "endpoints": {
@@ -31,7 +31,7 @@
       "allTime": {
         "path": "totalDuration",
         "unit": "seconds",
-        "rawValue": 7960225
+        "rawValue": 7967401
       }
     },
     "validation": {
@@ -45,6 +45,17 @@
   "weekly": [
     {
       "rank": 1,
+      "songId": 482999696,
+      "title": "夏至未至",
+      "alias": "电视剧《夏至未至》同名主题曲",
+      "artist": "胡夏",
+      "album": "夏至未至 影视原声带",
+      "durationMs": 284000,
+      "playCount": 0,
+      "score": 100
+    },
+    {
+      "rank": 2,
       "songId": 1357953769,
       "title": "五月は花緑青の窓辺から",
       "alias": "五月 窗边的花绿青",
@@ -55,29 +66,7 @@
       "score": 100
     },
     {
-      "rank": 2,
-      "songId": 482999696,
-      "title": "夏至未至",
-      "alias": "电视剧《夏至未至》同名主题曲",
-      "artist": "胡夏",
-      "album": "夏至未至 影视原声带",
-      "durationMs": 284000,
-      "playCount": 0,
-      "score": 53
-    },
-    {
       "rank": 3,
-      "songId": 2123807718,
-      "title": "Color Your Night",
-      "alias": "染上夜色",
-      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
-      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
-      "durationMs": 227240,
-      "playCount": 0,
-      "score": 46
-    },
-    {
-      "rank": 4,
       "songId": 2652412440,
       "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
       "alias": "",
@@ -85,32 +74,21 @@
       "album": "《喜羊羊与灰太狼》音乐原声带合辑",
       "durationMs": 187005,
       "playCount": 0,
-      "score": 38
+      "score": 44
+    },
+    {
+      "rank": 4,
+      "songId": 2123807718,
+      "title": "Color Your Night",
+      "alias": "染上夜色",
+      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
+      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
+      "durationMs": 227240,
+      "playCount": 0,
+      "score": 44
     },
     {
       "rank": 5,
-      "songId": 2022402988,
-      "title": "Venus Flytrap feat. 佐藤千亜妃",
-      "alias": "捕蝇草",
-      "artist": "春野 / 佐藤千亜妃",
-      "album": "Venus Flytrap feat. 佐藤千亜妃",
-      "durationMs": 225419,
-      "playCount": 0,
-      "score": 23
-    },
-    {
-      "rank": 6,
-      "songId": 1966162262,
-      "title": "未定",
-      "alias": "Mitei",
-      "artist": "chilldspot",
-      "album": "ingredients",
-      "durationMs": 200248,
-      "playCount": 0,
-      "score": 23
-    },
-    {
-      "rank": 7,
       "songId": 3447749509,
       "title": "雲を抜け風下へ私だけ",
       "alias": "TV动画《药屋少女的呢喃 第三季》片头曲",
@@ -118,65 +96,54 @@
       "album": "雲を抜け風下へ私だけ",
       "durationMs": 238398,
       "playCount": 0,
-      "score": 15
+      "score": 33
+    },
+    {
+      "rank": 6,
+      "songId": 553755659,
+      "title": "可不可以",
+      "alias": "",
+      "artist": "张紫豪",
+      "album": "可不可以",
+      "durationMs": 240889,
+      "playCount": 0,
+      "score": 22
+    },
+    {
+      "rank": 7,
+      "songId": 2090470651,
+      "title": "花",
+      "alias": "日剧《最喜欢的花》主题曲",
+      "artist": "藤井風",
+      "album": "花",
+      "durationMs": 246699,
+      "playCount": 0,
+      "score": 22
     },
     {
       "rank": 8,
-      "songId": 3319483197,
-      "title": "DARMA GRAND PRIX",
-      "alias": "",
-      "artist": "ヨルシカ",
-      "album": "DARMA GRAND PRIX",
-      "durationMs": 259866,
+      "songId": 2022402988,
+      "title": "Venus Flytrap feat. 佐藤千亜妃",
+      "alias": "捕蝇草",
+      "artist": "春野 / 佐藤千亜妃",
+      "album": "Venus Flytrap feat. 佐藤千亜妃",
+      "durationMs": 225419,
       "playCount": 0,
-      "score": 15
+      "score": 22
     },
     {
       "rank": 9,
-      "songId": 32619064,
-      "title": "年轮",
-      "alias": "电视剧《花千骨》插曲",
-      "artist": "张碧晨",
-      "album": "花千骨 电视原声带",
-      "durationMs": 274504,
+      "songId": 1888864514,
+      "title": "踊り子",
+      "alias": "舞女",
+      "artist": "Vaundy",
+      "album": "踊り子",
+      "durationMs": 230109,
       "playCount": 0,
-      "score": 15
+      "score": 22
     },
     {
       "rank": 10,
-      "songId": 2695154034,
-      "title": "UP",
-      "alias": "",
-      "artist": "chilldspot",
-      "album": "UP",
-      "durationMs": 215467,
-      "playCount": 0,
-      "score": 15
-    },
-    {
-      "rank": 11,
-      "songId": 2154219378,
-      "title": "はいよろこんで",
-      "alias": "乐意效劳",
-      "artist": "こっちのけんと",
-      "album": "はいよろこんで",
-      "durationMs": 161632,
-      "playCount": 0,
-      "score": 15
-    },
-    {
-      "rank": 12,
-      "songId": 1961279178,
-      "title": "ブレーメン",
-      "alias": "不莱梅 Bremen",
-      "artist": "ヨルシカ",
-      "album": "ブレーメン",
-      "durationMs": 274957,
-      "playCount": 0,
-      "score": 15
-    },
-    {
-      "rank": 13,
       "songId": 1487445030,
       "title": "Midnight Call",
       "alias": "",
@@ -184,32 +151,43 @@
       "album": "Midnight Call",
       "durationMs": 210341,
       "playCount": 0,
-      "score": 15
+      "score": 22
+    },
+    {
+      "rank": 11,
+      "songId": 1395807189,
+      "title": "イエスタデイ",
+      "alias": "昨日",
+      "artist": "Official髭男dism",
+      "album": "Traveler",
+      "durationMs": 299164,
+      "playCount": 0,
+      "score": 22
+    },
+    {
+      "rank": 12,
+      "songId": 1361336636,
+      "title": "Come Back To Me",
+      "alias": "",
+      "artist": "宇多田ヒカル",
+      "album": "This Is The One",
+      "durationMs": 237946,
+      "playCount": 0,
+      "score": 22
+    },
+    {
+      "rank": 13,
+      "songId": 1357953770,
+      "title": "詩書きとコーヒー",
+      "alias": "作诗和咖啡",
+      "artist": "ヨルシカ",
+      "album": "だから僕は音楽を辞めた",
+      "durationMs": 247501,
+      "playCount": 0,
+      "score": 22
     },
     {
       "rank": 14,
-      "songId": 1457709580,
-      "title": "思想犯",
-      "alias": "",
-      "artist": "ヨルシカ",
-      "album": "思想犯",
-      "durationMs": 252056,
-      "playCount": 0,
-      "score": 15
-    },
-    {
-      "rank": 15,
-      "songId": 1293886117,
-      "title": "年少有为",
-      "alias": "",
-      "artist": "李荣浩",
-      "album": "耳朵",
-      "durationMs": 279196,
-      "playCount": 0,
-      "score": 15
-    },
-    {
-      "rank": 16,
       "songId": 85571,
       "title": "我们俩",
       "alias": "",
@@ -217,7 +195,29 @@
       "album": "微微",
       "durationMs": 193600,
       "playCount": 0,
-      "score": 7
+      "score": 11
+    },
+    {
+      "rank": 15,
+      "songId": 769651,
+      "title": "Standing Bird",
+      "alias": "",
+      "artist": "LOVE PSYCHEDELICO",
+      "album": "This is LOVE PSYCHEDELICO",
+      "durationMs": 300973,
+      "playCount": 0,
+      "score": 11
+    },
+    {
+      "rank": 16,
+      "songId": 609005,
+      "title": "愛の実験",
+      "alias": "爱的实验",
+      "artist": "Salyu",
+      "album": "呼吸",
+      "durationMs": 326706,
+      "playCount": 0,
+      "score": 11
     },
     {
       "rank": 17,
@@ -228,21 +228,10 @@
       "album": "負け犬にアンコールはいらない",
       "durationMs": 222813,
       "playCount": 0,
-      "score": 7
+      "score": 11
     },
     {
       "rank": 18,
-      "songId": 557579433,
-      "title": "DAYBREAK FRONTLINE",
-      "alias": "拂晓前线",
-      "artist": "めありー / Orangestar",
-      "album": "彼はきっと魔法を使う。",
-      "durationMs": 216061,
-      "playCount": 0,
-      "score": 7
-    },
-    {
-      "rank": 19,
       "songId": 555142,
       "title": "そばにいるね",
       "alias": "留在我身边",
@@ -250,18 +239,29 @@
       "album": "そばにいるね",
       "durationMs": 304906,
       "playCount": 0,
-      "score": 7
+      "score": 11
+    },
+    {
+      "rank": 19,
+      "songId": 540968,
+      "title": "One more time, One more chance",
+      "alias": "愿往事重来",
+      "artist": "山崎まさよし",
+      "album": "One more time, One more chance",
+      "durationMs": 334266,
+      "playCount": 0,
+      "score": 11
     },
     {
       "rank": 20,
-      "songId": 553755659,
-      "title": "可不可以",
+      "songId": 524418992,
+      "title": "紫陽花の夜（Cover GUMI）",
       "alias": "",
-      "artist": "张紫豪",
-      "album": "可不可以",
-      "durationMs": 240889,
+      "artist": "Sawako碎花",
+      "album": "紫阳花の夜",
+      "durationMs": 205436,
       "playCount": 0,
-      "score": 7
+      "score": 11
     }
   ],
   "allTime": [
@@ -285,7 +285,7 @@
       "album": "踊り子",
       "durationMs": 230109,
       "playCount": 0,
-      "score": 82
+      "score": 83
     },
     {
       "rank": 3,
@@ -307,7 +307,7 @@
       "album": "だから僕は音楽を辞めた",
       "durationMs": 185132,
       "playCount": 0,
-      "score": 56
+      "score": 57
     },
     {
       "rank": 5,
