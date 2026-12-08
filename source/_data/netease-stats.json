@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-04T23:13:50.759Z",
+  "updatedAt": "2026-12-08T05:01:09.012Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,8 +15,8 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 319,
-    "allTimeMinutes": 132790,
+    "weeklyMinutes": 49,
+    "allTimeMinutes": 132866,
     "available": true,
     "source": "netease-listen-data",
     "endpoints": {
@@ -31,7 +31,7 @@
       "allTime": {
         "path": "totalDuration",
         "unit": "seconds",
-        "rawValue": 7967401
+        "rawValue": 7972010
       }
     },
     "validation": {
@@ -67,14 +67,14 @@
     },
     {
       "rank": 3,
-      "songId": 2652412440,
-      "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
-      "alias": "",
-      "artist": "郭易YoYo",
-      "album": "《喜羊羊与灰太狼》音乐原声带合辑",
-      "durationMs": 187005,
+      "songId": 3447749509,
+      "title": "雲を抜け風下へ私だけ",
+      "alias": "TV动画《药屋少女的呢喃 第三季》片头曲",
+      "artist": "ヨルシカ",
+      "album": "雲を抜け風下へ私だけ",
+      "durationMs": 238398,
       "playCount": 0,
-      "score": 44
+      "score": 80
     },
     {
       "rank": 4,
@@ -85,21 +85,10 @@
       "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
       "durationMs": 227240,
       "playCount": 0,
-      "score": 44
+      "score": 80
     },
     {
       "rank": 5,
-      "songId": 3447749509,
-      "title": "雲を抜け風下へ私だけ",
-      "alias": "TV动画《药屋少女的呢喃 第三季》片头曲",
-      "artist": "ヨルシカ",
-      "album": "雲を抜け風下へ私だけ",
-      "durationMs": 238398,
-      "playCount": 0,
-      "score": 33
-    },
-    {
-      "rank": 6,
       "songId": 553755659,
       "title": "可不可以",
       "alias": "",
@@ -107,10 +96,32 @@
       "album": "可不可以",
       "durationMs": 240889,
       "playCount": 0,
-      "score": 22
+      "score": 40
+    },
+    {
+      "rank": 6,
+      "songId": 32619064,
+      "title": "年轮",
+      "alias": "电视剧《花千骨》插曲",
+      "artist": "张碧晨",
+      "album": "花千骨 电视原声带",
+      "durationMs": 274504,
+      "playCount": 0,
+      "score": 40
     },
     {
       "rank": 7,
+      "songId": 2652412440,
+      "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
+      "alias": "",
+      "artist": "郭易YoYo",
+      "album": "《喜羊羊与灰太狼》音乐原声带合辑",
+      "durationMs": 187005,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 8,
       "songId": 2090470651,
       "title": "花",
       "alias": "日剧《最喜欢的花》主题曲",
@@ -118,43 +129,10 @@
       "album": "花",
       "durationMs": 246699,
       "playCount": 0,
-      "score": 22
-    },
-    {
-      "rank": 8,
-      "songId": 2022402988,
-      "title": "Venus Flytrap feat. 佐藤千亜妃",
-      "alias": "捕蝇草",
-      "artist": "春野 / 佐藤千亜妃",
-      "album": "Venus Flytrap feat. 佐藤千亜妃",
-      "durationMs": 225419,
-      "playCount": 0,
-      "score": 22
+      "score": 40
     },
     {
       "rank": 9,
-      "songId": 1888864514,
-      "title": "踊り子",
-      "alias": "舞女",
-      "artist": "Vaundy",
-      "album": "踊り子",
-      "durationMs": 230109,
-      "playCount": 0,
-      "score": 22
-    },
-    {
-      "rank": 10,
-      "songId": 1487445030,
-      "title": "Midnight Call",
-      "alias": "",
-      "artist": "ぜったくん / kojikoji",
-      "album": "Midnight Call",
-      "durationMs": 210341,
-      "playCount": 0,
-      "score": 22
-    },
-    {
-      "rank": 11,
       "songId": 1395807189,
       "title": "イエスタデイ",
       "alias": "昨日",
@@ -162,10 +140,10 @@
       "album": "Traveler",
       "durationMs": 299164,
       "playCount": 0,
-      "score": 22
+      "score": 40
     },
     {
-      "rank": 12,
+      "rank": 10,
       "songId": 1361336636,
       "title": "Come Back To Me",
       "alias": "",
@@ -173,10 +151,10 @@
       "album": "This Is The One",
       "durationMs": 237946,
       "playCount": 0,
-      "score": 22
+      "score": 40
     },
     {
-      "rank": 13,
+      "rank": 11,
       "songId": 1357953770,
       "title": "詩書きとコーヒー",
       "alias": "作诗和咖啡",
@@ -184,10 +162,10 @@
       "album": "だから僕は音楽を辞めた",
       "durationMs": 247501,
       "playCount": 0,
-      "score": 22
+      "score": 40
     },
     {
-      "rank": 14,
+      "rank": 12,
       "songId": 85571,
       "title": "我们俩",
       "alias": "",
@@ -195,10 +173,21 @@
       "album": "微微",
       "durationMs": 193600,
       "playCount": 0,
-      "score": 11
+      "score": 20
     },
     {
-      "rank": 15,
+      "rank": 13,
+      "songId": 805197,
+      "title": "さくら 〜あなたに出会えてよかった〜",
+      "alias": "樱花~能与你相遇太好了",
+      "artist": "RSP",
+      "album": "さくら 〜あなたに出会えてよかった〜",
+      "durationMs": 301493,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 14,
       "songId": 769651,
       "title": "Standing Bird",
       "alias": "",
@@ -206,10 +195,10 @@
       "album": "This is LOVE PSYCHEDELICO",
       "durationMs": 300973,
       "playCount": 0,
-      "score": 11
+      "score": 20
     },
     {
-      "rank": 16,
+      "rank": 15,
       "songId": 609005,
       "title": "愛の実験",
       "alias": "爱的实验",
@@ -217,43 +206,10 @@
       "album": "呼吸",
       "durationMs": 326706,
       "playCount": 0,
-      "score": 11
+      "score": 20
     },
     {
-      "rank": 17,
-      "songId": 557581315,
-      "title": "ヒッチコック",
-      "alias": "希区柯克 Hitchcock",
-      "artist": "ヨルシカ",
-      "album": "負け犬にアンコールはいらない",
-      "durationMs": 222813,
-      "playCount": 0,
-      "score": 11
-    },
-    {
-      "rank": 18,
-      "songId": 555142,
-      "title": "そばにいるね",
-      "alias": "留在我身边",
-      "artist": "青山テルマ / SoulJa",
-      "album": "そばにいるね",
-      "durationMs": 304906,
-      "playCount": 0,
-      "score": 11
-    },
-    {
-      "rank": 19,
-      "songId": 540968,
-      "title": "One more time, One more chance",
-      "alias": "愿往事重来",
-      "artist": "山崎まさよし",
-      "album": "One more time, One more chance",
-      "durationMs": 334266,
-      "playCount": 0,
-      "score": 11
-    },
-    {
-      "rank": 20,
+      "rank": 16,
       "songId": 524418992,
       "title": "紫陽花の夜（Cover GUMI）",
       "alias": "",
@@ -261,7 +217,51 @@
       "album": "紫阳花の夜",
       "durationMs": 205436,
       "playCount": 0,
-      "score": 11
+      "score": 20
+    },
+    {
+      "rank": 17,
+      "songId": 431259256,
+      "title": "カタオモイ",
+      "alias": "单相思",
+      "artist": "Aimer",
+      "album": "daydream",
+      "durationMs": 207934,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 18,
+      "songId": 3441651767,
+      "title": "The Summer Ends",
+      "alias": "夏の終わり",
+      "artist": "Merlin",
+      "album": "夏の終わり The Summer Ends",
+      "durationMs": 287613,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 19,
+      "songId": 3400023088,
+      "title": "パドドゥ",
+      "alias": "双人舞",
+      "artist": "ヨルシカ",
+      "album": "幻燈",
+      "durationMs": 262188,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 20,
+      "songId": 3355480211,
+      "title": "魔性",
+      "alias": "",
+      "artist": "ヨルシカ",
+      "album": "二人称",
+      "durationMs": 280222,
+      "playCount": 0,
+      "score": 20
     }
   ],
   "allTime": [
