@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-08T05:01:09.012Z",
+  "updatedAt": "2026-12-11T08:03:57.908Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,8 +15,8 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 49,
-    "allTimeMinutes": 132866,
+    "weeklyMinutes": 382,
+    "allTimeMinutes": 133187,
     "available": true,
     "source": "netease-listen-data",
     "endpoints": {
@@ -31,7 +31,7 @@
       "allTime": {
         "path": "totalDuration",
         "unit": "seconds",
-        "rawValue": 7972010
+        "rawValue": 7991252
       }
     },
     "validation": {
@@ -45,28 +45,6 @@
   "weekly": [
     {
       "rank": 1,
-      "songId": 482999696,
-      "title": "夏至未至",
-      "alias": "电视剧《夏至未至》同名主题曲",
-      "artist": "胡夏",
-      "album": "夏至未至 影视原声带",
-      "durationMs": 284000,
-      "playCount": 0,
-      "score": 100
-    },
-    {
-      "rank": 2,
-      "songId": 1357953769,
-      "title": "五月は花緑青の窓辺から",
-      "alias": "五月 窗边的花绿青",
-      "artist": "ヨルシカ",
-      "album": "だから僕は音楽を辞めた",
-      "durationMs": 185132,
-      "playCount": 0,
-      "score": 100
-    },
-    {
-      "rank": 3,
       "songId": 3447749509,
       "title": "雲を抜け風下へ私だけ",
       "alias": "TV动画《药屋少女的呢喃 第三季》片头曲",
@@ -74,10 +52,21 @@
       "album": "雲を抜け風下へ私だけ",
       "durationMs": 238398,
       "playCount": 0,
-      "score": 80
+      "score": 100
     },
     {
-      "rank": 4,
+      "rank": 2,
+      "songId": 482999696,
+      "title": "夏至未至",
+      "alias": "电视剧《夏至未至》同名主题曲",
+      "artist": "胡夏",
+      "album": "夏至未至 影视原声带",
+      "durationMs": 284000,
+      "playCount": 0,
+      "score": 66
+    },
+    {
+      "rank": 3,
       "songId": 2123807718,
       "title": "Color Your Night",
       "alias": "染上夜色",
@@ -85,65 +74,10 @@
       "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
       "durationMs": 227240,
       "playCount": 0,
-      "score": 80
+      "score": 55
     },
     {
-      "rank": 5,
-      "songId": 553755659,
-      "title": "可不可以",
-      "alias": "",
-      "artist": "张紫豪",
-      "album": "可不可以",
-      "durationMs": 240889,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 6,
-      "songId": 32619064,
-      "title": "年轮",
-      "alias": "电视剧《花千骨》插曲",
-      "artist": "张碧晨",
-      "album": "花千骨 电视原声带",
-      "durationMs": 274504,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 7,
-      "songId": 2652412440,
-      "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
-      "alias": "",
-      "artist": "郭易YoYo",
-      "album": "《喜羊羊与灰太狼》音乐原声带合辑",
-      "durationMs": 187005,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 8,
-      "songId": 2090470651,
-      "title": "花",
-      "alias": "日剧《最喜欢的花》主题曲",
-      "artist": "藤井風",
-      "album": "花",
-      "durationMs": 246699,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 9,
-      "songId": 1395807189,
-      "title": "イエスタデイ",
-      "alias": "昨日",
-      "artist": "Official髭男dism",
-      "album": "Traveler",
-      "durationMs": 299164,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 10,
+      "rank": 4,
       "songId": 1361336636,
       "title": "Come Back To Me",
       "alias": "",
@@ -151,29 +85,95 @@
       "album": "This Is The One",
       "durationMs": 237946,
       "playCount": 0,
-      "score": 40
+      "score": 44
+    },
+    {
+      "rank": 5,
+      "songId": 32619064,
+      "title": "年轮",
+      "alias": "电视剧《花千骨》插曲",
+      "artist": "张碧晨",
+      "album": "花千骨 电视原声带",
+      "durationMs": 274504,
+      "playCount": 0,
+      "score": 33
+    },
+    {
+      "rank": 6,
+      "songId": 1466519473,
+      "title": "花人局",
+      "alias": "花人局",
+      "artist": "ヨルシカ",
+      "album": "盗作",
+      "durationMs": 333704,
+      "playCount": 0,
+      "score": 33
+    },
+    {
+      "rank": 7,
+      "songId": 1357953768,
+      "title": "だから僕は音楽を辞めた",
+      "alias": "所以我放弃了音乐",
+      "artist": "ヨルシカ",
+      "album": "だから僕は音楽を辞めた",
+      "durationMs": 242973,
+      "playCount": 0,
+      "score": 33
+    },
+    {
+      "rank": 8,
+      "songId": 1293886117,
+      "title": "年少有为",
+      "alias": "",
+      "artist": "李荣浩",
+      "album": "耳朵",
+      "durationMs": 279196,
+      "playCount": 0,
+      "score": 33
+    },
+    {
+      "rank": 9,
+      "songId": 3319483197,
+      "title": "DARMA GRAND PRIX",
+      "alias": "",
+      "artist": "ヨルシカ",
+      "album": "DARMA GRAND PRIX",
+      "durationMs": 259866,
+      "playCount": 0,
+      "score": 22
+    },
+    {
+      "rank": 10,
+      "songId": 2652412440,
+      "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
+      "alias": "",
+      "artist": "郭易YoYo",
+      "album": "《喜羊羊与灰太狼》音乐原声带合辑",
+      "durationMs": 187005,
+      "playCount": 0,
+      "score": 22
     },
     {
       "rank": 11,
-      "songId": 1357953770,
-      "title": "詩書きとコーヒー",
-      "alias": "作诗和咖啡",
-      "artist": "ヨルシカ",
-      "album": "だから僕は音楽を辞めた",
-      "durationMs": 247501,
+      "songId": 1886535812,
+      "title": "预兆",
+      "alias": "",
+      "artist": "芝麻Mochi / 电鸟个灯泡",
+      "album": "《紫罗兰永恒花园》原声带",
+      "durationMs": 259583,
       "playCount": 0,
-      "score": 40
+      "score": 22
     },
     {
       "rank": 12,
-      "songId": 85571,
-      "title": "我们俩",
-      "alias": "",
-      "artist": "郭顶",
-      "album": "微微",
-      "durationMs": 193600,
+      "songId": 1472907049,
+      "title": "ダーリン (Prod. GeG)",
+      "alias": "亲爱的",
+      "artist": "FAKY",
+      "album": "ダーリン (Prod. GeG)",
+      "durationMs": 240846,
       "playCount": 0,
-      "score": 20
+      "score": 22
     },
     {
       "rank": 13,
@@ -184,7 +184,7 @@
       "album": "さくら 〜あなたに出会えてよかった〜",
       "durationMs": 301493,
       "playCount": 0,
-      "score": 20
+      "score": 11
     },
     {
       "rank": 14,
@@ -195,73 +195,73 @@
       "album": "This is LOVE PSYCHEDELICO",
       "durationMs": 300973,
       "playCount": 0,
-      "score": 20
+      "score": 11
     },
     {
       "rank": 15,
-      "songId": 609005,
-      "title": "愛の実験",
-      "alias": "爱的实验",
-      "artist": "Salyu",
-      "album": "呼吸",
-      "durationMs": 326706,
+      "songId": 756701,
+      "title": "愛してる",
+      "alias": "我爱你",
+      "artist": "高鈴",
+      "album": "ヒビノウタ",
+      "durationMs": 318113,
       "playCount": 0,
-      "score": 20
+      "score": 11
     },
     {
       "rank": 16,
-      "songId": 524418992,
-      "title": "紫陽花の夜（Cover GUMI）",
-      "alias": "",
-      "artist": "Sawako碎花",
-      "album": "紫阳花の夜",
-      "durationMs": 205436,
+      "songId": 643034,
+      "title": "風になる",
+      "alias": "幻化成风",
+      "artist": "つじあやの",
+      "album": "恋恋風歌",
+      "durationMs": 276600,
       "playCount": 0,
-      "score": 20
+      "score": 11
     },
     {
       "rank": 17,
-      "songId": 431259256,
-      "title": "カタオモイ",
-      "alias": "单相思",
-      "artist": "Aimer",
-      "album": "daydream",
-      "durationMs": 207934,
+      "songId": 642723,
+      "title": "17",
+      "alias": "",
+      "artist": "椎名林檎",
+      "album": "罪と罰",
+      "durationMs": 272625,
       "playCount": 0,
-      "score": 20
+      "score": 11
     },
     {
       "rank": 18,
-      "songId": 3441651767,
-      "title": "The Summer Ends",
-      "alias": "夏の終わり",
-      "artist": "Merlin",
-      "album": "夏の終わり The Summer Ends",
-      "durationMs": 287613,
+      "songId": 553755659,
+      "title": "可不可以",
+      "alias": "",
+      "artist": "张紫豪",
+      "album": "可不可以",
+      "durationMs": 240889,
       "playCount": 0,
-      "score": 20
+      "score": 11
     },
     {
       "rank": 19,
-      "songId": 3400023088,
-      "title": "パドドゥ",
-      "alias": "双人舞",
-      "artist": "ヨルシカ",
-      "album": "幻燈",
-      "durationMs": 262188,
+      "songId": 550667,
+      "title": "手紙 〜拝啓　十五の君へ〜-strings version-",
+      "alias": "信~敬启，致15岁的你~-弦乐版-",
+      "artist": "アンジェラ・アキ",
+      "album": "手紙 ～拝啓 十五の君へ～",
+      "durationMs": 308946,
       "playCount": 0,
-      "score": 20
+      "score": 11
     },
     {
       "rank": 20,
-      "songId": 3355480211,
-      "title": "魔性",
-      "alias": "",
-      "artist": "ヨルシカ",
-      "album": "二人称",
-      "durationMs": 280222,
+      "songId": 540968,
+      "title": "One more time, One more chance",
+      "alias": "愿往事重来",
+      "artist": "山崎まさよし",
+      "album": "One more time, One more chance",
+      "durationMs": 334266,
       "playCount": 0,
-      "score": 20
+      "score": 11
     }
   ],
   "allTime": [
@@ -285,7 +285,7 @@
       "album": "踊り子",
       "durationMs": 230109,
       "playCount": 0,
-      "score": 83
+      "score": 82
     },
     {
       "rank": 3,
@@ -307,7 +307,7 @@
       "album": "だから僕は音楽を辞めた",
       "durationMs": 185132,
       "playCount": 0,
-      "score": 57
+      "score": 56
     },
     {
       "rank": 5,
@@ -318,7 +318,7 @@
       "album": "老人と海",
       "durationMs": 255468,
       "playCount": 0,
-      "score": 47
+      "score": 46
     },
     {
       "rank": 6,
@@ -351,7 +351,7 @@
       "album": "ingredients",
       "durationMs": 200248,
       "playCount": 0,
-      "score": 42
+      "score": 41
     },
     {
       "rank": 9,
@@ -384,7 +384,7 @@
       "album": "エヴリー・セカンド (ジャパニーズ・ヴァージョン)",
       "durationMs": 182500,
       "playCount": 0,
-      "score": 35
+      "score": 34
     },
     {
       "rank": 12,
@@ -399,23 +399,23 @@
     },
     {
       "rank": 13,
-      "songId": 1378491296,
-      "title": "グランドエスケープ (Movie edit)",
-      "alias": "逃离地面",
-      "artist": "三浦透子 / RADWIMPS",
-      "album": "天気の子",
-      "durationMs": 188066,
-      "playCount": 0,
-      "score": 34
-    },
-    {
-      "rank": 14,
       "songId": 1850977722,
       "title": "又三郎",
       "alias": "",
       "artist": "ヨルシカ",
       "album": "又三郎",
       "durationMs": 227731,
+      "playCount": 0,
+      "score": 34
+    },
+    {
+      "rank": 14,
+      "songId": 1378491296,
+      "title": "グランドエスケープ (Movie edit)",
+      "alias": "逃离地面",
+      "artist": "三浦透子 / RADWIMPS",
+      "album": "天気の子",
+      "durationMs": 188066,
       "playCount": 0,
       "score": 34
     },
@@ -472,7 +472,7 @@
       "album": "負け犬にアンコールはいらない",
       "durationMs": 234293,
       "playCount": 0,
-      "score": 30
+      "score": 29
     },
     {
       "rank": 20,
@@ -483,7 +483,7 @@
       "album": "盗作",
       "durationMs": 217048,
       "playCount": 0,
-      "score": 30
+      "score": 29
     }
   ],
   "notes": "本周和累计听歌时长来自网易云“云村听歌足迹”接口。"
