@@ -27,13 +27,22 @@ export interface ArchiveRecord {
 
 export const records: ArchiveRecord[] = content.records;
 export const categories = ["全部档案", ...content.categories];
-export const archiveColumns = content.columns;
-
+// The loop and the HUD share the same ordered lanes. Keep record indices
+// stable so bookmarks, URLs and a pending content fetch survive filtering.
+export const archiveColumns = [...content.columns];
+const all = records.map((_,i)=>i);
+let lanes: number[][] = [];
+export function arrange(indices = all) {
+  const groups = content.columns.map(category=>({
+    category, files:indices.filter(i=>records[i].category===category)
+  })).filter(g=>g.files.length);
+  if (!groups.length) return;
+  archiveColumns.splice(0,archiveColumns.length,...groups.map(g=>g.category));
+  lanes = groups.map(g=>g.files);
+}
+arrange();
 export function columnFiles(lane: number) {
-  return records
-    .map((record, index) => ({ record, index }))
-    .filter(({ record }) => record.category === archiveColumns[lane])
-    .map(({ index }) => index);
+  return lanes[lane];
 }
 export function fileLocation(index: number) {
   const lane = archiveColumns.indexOf(records[index].category);

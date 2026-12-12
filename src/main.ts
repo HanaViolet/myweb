@@ -1,3 +1,6 @@
+import {pushLayer, releaseLayer} from './layers';
+import { heading, installReading, readStatus, flushReading, resumeEnabled, clearReading, storePreference, preference, lastRead } from './reading';
+import './experience.css';
 import { DetailPresentation } from './detail-presentation';
 import { CHECKPOINT_KEY, parseCheckpoint } from './session-checkpoint';
 import { migrateBookmarks } from './bookmarks';
@@ -36,7 +39,7 @@ import { wrap, type ArchiveNavigation } from "./archive-loop";
 import {
   records,
   categories,
-  archiveColumns,
+  archiveColumns, arrange,
   columnFiles,
   fileLocation,
 } from "./data";
@@ -90,10 +93,10 @@ $("#stage").innerHTML = `
   <div id="three-scene" class="three-scene"></div>
   <div class="scene-atmosphere archive-atmosphere"></div>
   <div id="boot-background" class="boot-background"><svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="3"><path d="M-210 705C-45 705 182 704 247 567C337 377 99 306 4 435S27 680 169 631C309 584 227 314 279 111S568-113 568-113"/><path d="M1560-80C1374 114 1671 168 1601 323S1371 367 1431 480S1692 666 1559 787S1329 886 1498 1130"/><circle cx="1450" cy="648" r="346"/><circle cx="1450" cy="648" r="348"/></g></svg></div>
-  <header class="brand">${brandHeading}</header>
+  <header class="brand">${brandHeading}<button data-action="home" aria-label="回到首页"></button></header>
   <nav class="system-nav" aria-label="系统导航">
     <button data-action="search" aria-label="打开内容目录与检索" title="内容目录 / 检索（/）"><span class="nav-glyph">⌕</span><span class="nav-label">ARCHIVE INDEX</span><span class="nav-cn">内容目录</span><span class="nav-count">${records.length}</span><span class="key">/</span></button>
-    <button data-action="saved" aria-label="查看收藏档案" title="收藏档案">＋ SAVED <span id="saved-count">00</span></button>
+    <button data-action="saved" aria-label="查看收藏档案" title="收藏档案">＋ 收藏 <span id="saved-count">00</span></button>
     <button class="settings-button" data-action="settings" aria-label="系统设置" title="系统设置"><span class="settings-glyph" aria-hidden="true">◷</span><span class="settings-label">设置</span></button>
   </nav>
   <button id="skip" class="skip" data-action="skip">ENTER SYSTEM <span>↗</span></button>
@@ -107,18 +110,29 @@ $("#stage").innerHTML = `
   <svg id="inspection-marks" viewBox="0 0 1920 1080" aria-hidden="true"><path id="inspection-lines"/><g id="inspection-corners"></g><circle id="inspection-point" r="1.8"/></svg>
   <div id="inspection-text" aria-hidden="true">CONFIDENTIALITY:<strong>GENERAL BUSINESS USE</strong></div>
   <section id="archive-ui" class="archive-ui" aria-label="档案选择">
-    <div class="archive-callout"><div class="eyebrow"><span id="archive-eyebrow">PERSONAL ARCHIVE</span><span class="eyebrow-sep">／</span><span id="archive-category">个人档案</span></div><button class="file-title" data-action="open"><span id="file-prefix" class="file-prefix"></span><span id="selected-id">X-<span id="selected-code">001</span></span><span class="file-open">↗</span></button><div class="callout-rule"><i></i></div><div class="file-summary"><span id="selected-title">关于 Sakura</span><span id="selected-clearance">PUBLIC ARCHIVE</span></div><button class="read-file" data-action="open">ACCESS FILE <span>→</span></button></div>
+    <div class="archive-callout"><div class="eyebrow"><span id="archive-eyebrow">PERSONAL ARCHIVE</span><span class="eyebrow-sep">／</span><span id="archive-category">个人档案</span></div><button class="file-title" data-action="open"><span id="file-prefix" class="file-prefix"></span><span id="selected-id">X-<span id="selected-code">001</span></span><span class="file-open">↗</span></button><div class="callout-rule"><i></i></div><div class="file-summary"><span id="selected-title">关于 Sakura</span><span id="selected-clearance">PUBLIC ARCHIVE</span></div><button class="read-file" data-action="open">打开档案 <span>→</span></button></div>
     <div id="hover-label" class="hover-label" hidden>X-<span id="hover-code">001</span> / <span id="hover-title"></span></div>
     <div class="archive-counter"><span class="tiny-label">ARCHIVE / SELECT</span><div><span id="selected-number">01</span><i>/</i><span class="count-total">12</span></div><button class="archive-directory" data-action="directory">内容目录 <span>${records.length}</span> ↗</button></div>
     <div class="archive-navigation"><button data-action="prev" aria-label="上一个档案">↑</button><div id="file-ticks" class="file-ticks"></div><button data-action="next" aria-label="下一个档案">↓</button></div>
-    <div class="column-navigation"><button data-action="column-prev" aria-label="上一列">←</button><div><span id="column-number">COLUMN <span id="column-index">03</span> / 05</span><strong id="column-name">机构档案</strong></div><button data-action="column-next" aria-label="下一列">→</button></div>
+    <div class="column-navigation"><button data-action="column-prev" aria-label="上一列">←</button><div><span id="column-number">COLUMN <span id="column-index">03</span> / <span id="column-total">05</span></span><strong id="column-name">机构档案</strong></div><button data-action="column-next" aria-label="下一列">→</button></div>
+    <button class="clear-array" data-action="clear-array" hidden></button>
     <div class="archive-hint"><kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取</div>
   </section>
   <section id="detail-ui" class="detail-ui" aria-label="档案内容" hidden>
-    <button class="back-button" data-action="back">← <span>ARCHIVE OVERVIEW</span><small>ESC</small></button>
-    <div class="object-caption"><span id="object-id">X-001</span><div>INTERNAL DATABASE</div><small>DRAG TO INSPECT <span>↔</span></small><button class="viewer-open" data-action="model-viewer">360° 查看文档模型 <span>↗</span></button></div>
+    <nav class="sheet-tools" aria-label="档案操作">
+      <button data-action="back">← 返回</button>
+      <span id="object-id"></span>
+      <button data-action="prev-file" aria-label="上一份档案">←</button>
+      <button data-action="next-file" aria-label="下一份档案">→</button>
+      <button data-action="model-viewer">查看模型</button>
+      <button data-action="dismiss" aria-label="关闭档案">×</button>
+    </nav>
     <article id="detail-content" class="detail-content"></article>
   </section>
+  <nav class="mobile-dock" aria-label="常用入口">
+    <button data-action="start-page">首页</button><button data-action="library">目录</button>
+    <a href="/listening/">听歌室</a><a href="/gallery/">影像</a><a href="/about/">关于我</a>
+  </nav>
   <div class="powered">POWERED BY <b>RHINE LAB</b><i></i></div>
   <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span>JOYCE MOORE <i>／</i> <span id="clock">00:00:00</span></span><button data-action="replay" title="重播启动流程">REINITIALIZE ↗</button></footer>
   <div id="pwa-update-notice" class="pwa-update-notice" role="status" hidden><span>新版本已就绪</span><button data-pwa-action="update">更新并重启 ↻</button></div>
@@ -142,10 +156,11 @@ let mode: Mode = "boot",
   bootStart = 0,
   lastStep = "",
   ready = false;
+const priorSearch = resumeEnabled() ? preference<{query:string;category:string;order:"asc"|"desc"}|null>("sakura-directory",null) : null;
 let modal: "search" | "saved" | "settings" | null = null,
-  searchQuery = "",
-  filter = "全部档案",
-  sortOrder: "asc" | "desc" = "asc";
+  searchQuery = typeof priorSearch?.query === 'string' ? priorSearch.query : "",
+  filter = priorSearch && categories.includes(priorSearch.category) ? priorSearch.category : "全部档案",
+  sortOrder: "asc" | "desc" = priorSearch?.order === 'desc' ? 'desc' : 'asc';
 let activeTab = "overview";
 const tabScroll = new Map<string, number>();
 let detailRecordId = "";
@@ -194,13 +209,20 @@ for (const event of ['pointerdown', 'wheel', 'keydown']) document.addEventListen
   // A deliberate user action takes precedence over a late network response.
   if (pendingRestore) { pendingRestore = false; resumeCheckpoint = null; }
 }, { capture: true, passive: true });
-document.addEventListener('sakura:before-update', () => {
+function snapshot() {
   if (mode !== 'archive' && mode !== 'detail') return;
   try {
     sessionStorage.setItem(CHECKPOINT_KEY, JSON.stringify({ version: 1, at: Date.now(),
       path: location.pathname + location.search, uid: records[selected].uid, mode, tab: activeTab,
       scroll: document.querySelector('#detail-content')?.scrollTop ?? 0 }));
   } catch {}
+}
+document.addEventListener('sakura:before-update', snapshot);
+window.addEventListener('pagehide', () => {
+  if (resumeEnabled() && started && !reviewParams.size) {
+    snapshot();
+    storePreference('sakura-recent', mode === 'detail' ? {at:Date.now(),uid:records[selected].uid} : null);
+  }
 });
 let bookmarkFeedback: Animation | undefined;
 function readLocal<T>(key: string, fallback: T): T {
@@ -561,9 +583,21 @@ const fileTicks = [
   ...$("#file-ticks").querySelectorAll<HTMLButtonElement>("button"),
 ];
 
+let restoreSelection: {index:number;memory:number[];lanes?:number[]} | undefined;
+function rememberArray() {
+  if (mode !== "archive" || restoreSelection) return;
+  restoreSelection = { index:selected, memory:[...columnMemory],
+    lanes:beforeFilter ? archiveColumns.flatMap((_,lane)=>columnFiles(lane)) : undefined };
+}
 function setMode(next: Mode) {
   if (workbench?.enabled && next === "detail") next = "archive";
   const previousMode = mode;
+  if (next !== "detail") document.querySelectorAll(".mobile-dock [aria-current]").forEach(a=>a.removeAttribute("aria-current"));
+  if (mode === 'detail' && next !== mode) {
+    flushReading();
+    updateSelection();
+    storePreference('sakura-recent', null);
+  }
   rollingTitles.forEach((title) =>
     title.update({
       animated: motionActive("rollingText") && next === "archive",
@@ -574,7 +608,11 @@ function setMode(next: Mode) {
     hoverCode.finish();
     $("#hover-label").hidden = true;
   }
-  if (next === "detail" && mode !== "detail") recordAccess();
+  if (next === "detail" && mode !== "detail") {
+    rememberArray();
+    recordAccess();
+  }
+  if (next === "boot") restoreSelection = undefined;
   mode = next;
   blogMode(next, records[selected]);
   syncWallpaperBackground();
@@ -585,6 +623,7 @@ function setMode(next: Mode) {
     configureAudio();
   }
   $("#stage").dataset.mode = next;
+  $(".mobile-dock").inert = next === "boot" || Boolean(modal);
   workbench?.syncVisibility();
   if (previousMode !== next) fit();
   $("#boot").inert = next !== "boot";
@@ -607,6 +646,7 @@ function setMode(next: Mode) {
     previousMode === "detail" ||
     (next === "boot" && !$("#detail-ui").hidden)
   ) {
+    unfoldCover(false);
     detailPresentation.close();
     pendingRestore = false;
     pendingDetailFocus = false;
@@ -619,13 +659,26 @@ function setMode(next: Mode) {
   }
   $("#detail-ui").inert = next !== "detail" || Boolean(modal);
   scene?.setMode(next === "boot" ? "hidden" : next);
+  if (next === "archive" && restoreSelection) {
+    const {index,memory,lanes} = restoreSelection;
+    restoreSelection = undefined;
+    if (lanes && !beforeFilter) {
+      applyArray(lanes);
+    }
+    columnMemory.splice(0,columnMemory.length,...memory);
+    if (selected !== index) {
+      selected = index;
+      scene?.select(index);
+      updateSelection();
+    }
+  }
   if (next !== "boot") {
     bootSequence.reset();
     $("#file-prefix").textContent = "";
     $("#stage").dataset.boot = "done";
   }
   if (next === "detail" && previousMode !== "detail") {
-    detailPresentation.open(!scene || !motionActive('detailTransition'));
+    detailPresentation.open(true);
     presentationFrameTime = performance.now();
     renderDetail();
     pendingDetailFocus = true;
@@ -659,11 +712,13 @@ function stepFile(direction: number) {
   );
 }
 function navigateRecord(index: number) {
+  rememberArray();
+  if (beforeFilter && !columnFiles(archiveColumns.indexOf(records[index].category))?.includes(index)) resetArray();
   if (mode !== "detail") { select(index); openFile(); return; }
+  flushReading();
   selected = index;
   columnMemory[fileLocation(index).lane] = index;
   scene?.select(index);
-  scene?.finishDecryption();
   updateSelection();
   renderDetail();
   blogMode("detail", records[index]);
@@ -684,12 +739,13 @@ function updateSelection(navigation?: ArchiveNavigation) {
   const r = records[selected];
   const { lane } = fileLocation(selected);
   const files = columnFiles(lane);
+  $("#column-total").textContent = String(archiveColumns.length).padStart(2,"0");
   selectionTitle.update({
     text: r.title,
     animated: motionActive("rollingText") && mode === "archive",
   });
   clearanceTitle.update({
-    text: r.clearance,
+    text: [saved.has(r.uid) ? "★" : "",readStatus(r),r.date || r.clearance].filter(Boolean).join(" · "),
     animated: motionActive("rollingText") && mode === "archive",
   });
   categoryTitle.update({
@@ -750,6 +806,7 @@ function replayBoot(forcePreview = false) {
   closeModal(() => replayBootAfterModal(forcePreview));
 }
 function replayBootAfterModal(forcePreview: boolean) {
+  resetArray();
   bootStart = performance.now() / 1000 - 1.76;
   frozenTime = null;
   lastStep = "";
@@ -791,6 +848,30 @@ function toggleSaved() {
   audio.play("confirm");
   notify(saved.has(id) ? "档案已加入收藏" : "已取消收藏");
 }
+let coverMotion: Animation | undefined;
+function unfoldCover(opening:boolean) {
+  const cover = document.querySelector<HTMLElement>('.sheet-cover');
+  if (!scene || !cover || !motionActive('surfaceTransitions') || $("#detail-content").scrollTop > 30) return;
+  const stage = $("#stage");
+  const bounds = stage.getBoundingClientRect();
+  const ratio = bounds.width/stage.clientWidth;
+  const rect = cover.getBoundingClientRect();
+  if (!rect.width || !rect.height || ratio <= 0) return;
+  const [x,y] = scene.projectCard(0,1.85);
+  const [left] = scene.projectCard(-2.27,1.85);
+  const [right] = scene.projectCard(2.27,1.85);
+  const dx = x - (rect.x + rect.width/2 - bounds.x)/ratio;
+  const dy = y - (rect.y + rect.height/2 - bounds.y)/ratio;
+  const scale = Math.max(.16,Math.min(.72,Math.abs(right-left)*ratio/rect.width));
+  if (![dx,dy,scale].every(Number.isFinite)) return;
+  const folded = {transform:`translate(${dx}px,${dy}px) scale(${scale}) perspective(650px) rotateX(25deg)`,opacity:.3};
+  const unfolded = {transform:'none',opacity:1};
+  const interrupted = !opening && coverMotion?.playState === 'running' ? getComputedStyle(cover).transform : '';
+  coverMotion?.cancel();
+  coverMotion = cover.animate(opening ? [folded,unfolded] : [{...unfolded,transform:interrupted||'none'},folded],
+    {duration:opening ? ($("#detail-content").dataset.reveal==='short'?180:620) : 180,easing:opening?'cubic-bezier(.18,.8,.2,1)':'ease-in'});
+}
+let lastDetailOpen = -Infinity;
 function renderDetail() {
   if (pendingRestore) { pendingRestore = false; resumeCheckpoint = null; }
   tabScroll.clear();
@@ -801,43 +882,23 @@ function renderDetail() {
     detailRecordId = r.id;
     activeTab = "overview";
   }
-  const { lane } = fileLocation(selected);
-  const files = columnFiles(lane);
-  const position = files.indexOf(selected) + 1;
-  const isPersonal = r.category === "个人档案";
-  const metadata: [string, string][] = [];
-  if (r.kind === "post") {
-    metadata.push(["CATEGORY / 分类", r.department]);
-    if (r.date) metadata.push(["DATE / 记录日期", r.date]);
-    metadata.push(["AUTHOR / 作者", r.lead]);
-    metadata.push(["READING / 阅读", `${r.readingMinutes} 分钟`]);
-  } else if (r.kind === "music") {
-    metadata.push(["ARTIST / 音乐人", r.department]);
-    if (r.date) metadata.push(["DATE / 记录日期", r.date]);
-    if (r.trackId) metadata.push(["TRACK / 曲目", r.trackId]);
-  } else if (r.kind === "gallery") {
-    metadata.push(["COLLECTION / 系列", r.department]);
-  } else if (r.category === "资源档案") {
-    metadata.push(["SECTION / 分区", r.department]);
-    if (r.date) metadata.push(["DATE / 更新", r.date]);
-  } else if (!isPersonal) {
-    metadata.push(["CATEGORY / 分类", r.department]);
-    if (r.date) metadata.push(["DATE / 记录日期", r.date]);
-  }
-  if (isPersonal) metadata.push(["AUTHOR / 作者", r.lead]);
-  if (r.clearance === "RESTRICTED") metadata.push(["ACCESS / 访问", "目录访问"]);
-  const metadataHtml = metadata
-    .map(
-      ([label, value]) =>
-        `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
-    )
-    .join("");
+  const root = $("#detail-content");
+  document.querySelectorAll<HTMLAnchorElement>('.mobile-dock a').forEach(a=>{
+    if (r.route.startsWith(a.pathname)) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  root.dataset.index = String(selected);
+  root.dataset.kind = r.kind;
+  root.style.setProperty('--read', '0');
+  const status = resumeEnabled() ? readStatus(r) : '';
+  const fast = performance.now()-lastDetailOpen < 700;
+  lastDetailOpen = performance.now();
+  root.dataset.reveal = !motionActive("surfaceTransitions") ? "off" :
+    fast || saved.has(r.uid) || (status && status !== 'UPDATED' && status !== 'NEW') ? "short" : "full";
+  if (root.dataset.reveal === 'short') scene?.finishDecryption();
+
   $("#object-id").textContent = r.id;
-  $("#detail-content").innerHTML = `
-  <div class="detail-kicker"><span>FILE ${r.id} · ${String(position).padStart(2, "0")} / ${String(files.length).padStart(2, "0")}</span><span>${escapeHtml(r.clearance)}</span></div>
-  <h2>${escapeHtml(r.en)}</h2><div class="detail-title-cn">${escapeHtml(r.title)}<a class="reader-link" href="${escapeHtml(r.route)}?reader=1">专注阅读 ↗</a></div>
-  <div class="detail-rule"></div>
-  <dl class="metadata">${metadataHtml}</dl>
+  root.innerHTML = heading(r) + `
   <div class="detail-tabs" role="tablist"><button id="tab-overview" class="active" role="tab" aria-controls="tab-panel" aria-selected="true" data-tab="overview">01 <span>正文</span></button><button id="tab-notes" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="notes">02 <span>目录</span></button><button id="tab-history" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="history">03 <span>留言</span></button><i class="tab-indicator" aria-hidden="true"></i></div>
   <div id="tab-panel" class="tab-panel" role="tabpanel"></div>
   <div class="detail-actions"><button class="solid-button" data-action="bookmark">${saved.has(r.uid) ? "− REMOVE FROM SAVED" : "＋ SAVE ARCHIVE"}<span>${saved.has(r.uid) ? "已收藏" : "收藏档案"}</span></button><a class="export-button" href="${assetUrl(`archives/RHINE-LAB-${r.id}.txt`)}" download="RHINE-LAB-${r.id}.txt" aria-label="导出 ${r.id} 档案">EXPORT <span>↓</span></a></div>
@@ -850,12 +911,13 @@ function renderDetail() {
     String(saved.has(r.uid)),
   );
   documentDecryption.reset(
-    $("#detail-content"),
+    $(".sheet-heading"),
     !motionActive("documentReveal") ||
       !scene ||
       scene.decryptionFrame.phase === "clear",
   );
   setTab(activeTab, false);
+  unfoldCover(true);
 
 }
 function overview() {
@@ -904,6 +966,37 @@ function notify(message: string) {
 }
 
 let directoryScroll = 0;
+let matches: number[] = [];
+let beforeFilter: {index:number; memory:number[]} | undefined;
+function resetArray() {
+  if (!beforeFilter) return;
+  arrange();
+  columnMemory.splice(0,columnMemory.length,...beforeFilter.memory);
+  beforeFilter = undefined;
+  $(".clear-array").hidden = true;
+}
+function applyArray(indices:number[]) {
+  if (!indices.length) return;
+  beforeFilter ??= {index:selected,memory:[...columnMemory]};
+  arrange(indices);
+  columnMemory.splice(0,columnMemory.length,...archiveColumns.map((_,lane)=>columnFiles(lane)[0]));
+  const button = $(".clear-array");
+  button.textContent = `${indices.length} 份匹配　× 退出筛选`;
+  button.hidden = false;
+  select(indices[0]);
+}
+
+let directoryView = preference('sakura-directory-view','list');
+let directoryPanelScroll = 0;
+function changeDirectoryView(view:string) {
+  directoryView = view;
+  storePreference('sakura-directory-view',view);
+  const list = $("#search-results");
+  list.classList.toggle("cover-grid",view==="covers");
+  document.querySelectorAll<HTMLElement>('[data-view-mode]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.viewMode===view));
+  });
+}
 let searchIndexReady = false;
 let searchIndexLoading: Promise<void> | undefined;
 function loadSearchIndex() {
@@ -938,7 +1031,11 @@ function closeModal(afterClose?: () => void) {
     return;
   }
   if (modalClosing) return;
+  if (mode === 'archive' && history.state?.directory) history.replaceState({}, '');
+  if (modal === 'search' && resumeEnabled()) storePreference("sakura-directory",{query:searchQuery,category:filter,order:sortOrder});
+  if (modal !== "settings") directoryPanelScroll = $(".terminal-modal").scrollTop;
   directoryScroll = document.querySelector("#search-results")?.scrollTop ?? directoryScroll;
+  if (scene) scene.matches = undefined;
   modalClosing = true;
   audio.play("page-close");
   modalTransition!.hide(!motionActive("surfaceTransitions"), () => {
@@ -964,7 +1061,7 @@ function renderModal() {
   modalTransition?.dispose();
   const latestPost = records.filter((record) => record.kind === "post").at(-1);
   $("#modal-root").innerHTML =
-    `<div class="modal-backdrop"><section class="terminal-modal ${modal === "settings" ? "settings-modal" : ""}" role="dialog" aria-modal="true" aria-label="${modal === "settings" ? "系统设置" : modal === "saved" ? "收藏档案" : "内容目录与档案检索"}"><div class="modal-top"><span>RHINE LAB / ${modal === "settings" ? "SYSTEM PREFERENCES" : "ARCHIVE DIRECTORY"}</span><button data-action="close-modal" aria-label="关闭窗口">CLOSE <span>×</span></button></div>${modal === "settings" ? settingsMarkup() : `<h2>${modal === "saved" ? "SAVED ARCHIVES" : "ARCHIVE INDEX"}<small>${modal === "saved" ? "收藏档案" : "内容目录与检索"}</small></h2>${modal === "search" ? `<div class="directory-meta"><span>${records.length} RECORDS / ${archiveColumns.length} COLLECTIONS</span><span>按栏目浏览，或直接检索标题、标签与正文</span>${latestPost ? `<a class="latest-entry" href="${escapeHtml(latestPost.route)}">LATEST ENTRY · ${latestPost.id} ↗</a>` : ""}<a class="latest-entry" href="/resources/?reader=1">资源目录 ↗</a></div>` : ""}<div class="search-field"><span>⌕</span><input id="archive-search" type="search" autocomplete="off" placeholder="搜索标题、标签或正文" aria-label="检索档案"/><span class="key">ESC</span></div><div class="category-filters">${categories.map((c, i) => `<button data-filter="${escapeHtml(c)}" class="${c === filter ? "active" : ""}">${escapeHtml(c)}<small>${String(recordCount(c)).padStart(2, "0")}</small></button>`).join("")}<button class="sort-toggle" data-sort aria-label="切换档案排序">SORT ${sortOrder === "asc" ? `001→${String(records.length).padStart(3, "0")} ↑` : `${String(records.length).padStart(3, "0")}→001 ↓`}</button></div><div class="result-header"><span>FILE / 档案</span><span>DEPARTMENT / 科室</span><span>ACCESS</span></div><div id="search-results" class="search-results"></div><div class="modal-bottom"><span id="result-count"></span><span>INTERNAL DATABASE <i>●</i> CONNECTED</span></div>`}</section></div>`;
+    `<div class="modal-backdrop"><section class="terminal-modal ${modal === "settings" ? "settings-modal" : ""}" role="dialog" aria-modal="true" aria-label="${modal === "settings" ? "系统设置" : modal === "saved" ? "收藏档案" : "内容目录与档案检索"}"><div class="modal-top"><span>RHINE LAB / ${modal === "settings" ? "SYSTEM PREFERENCES" : "ARCHIVE DIRECTORY"}</span><button data-action="close-modal" aria-label="关闭窗口">CLOSE <span>×</span></button></div>${modal === "settings" ? settingsMarkup() : `<h2>${modal === "saved" ? "SAVED ARCHIVES" : "ARCHIVE INDEX"}<small>${modal === "saved" ? "收藏档案" : "内容目录与检索"}</small></h2>${modal === "search" ? `<div class="directory-meta"><span>${records.length} RECORDS / ${categories.length-1} COLLECTIONS</span>${lastRead() && resumeEnabled() ? `<button data-action="continue">继续阅读 · ${escapeHtml(lastRead().title)}</button>` : '<span>按栏目浏览，或直接检索标题、标签与正文</span>'}${latestPost ? `<a class="latest-entry" href="${escapeHtml(latestPost.route)}">LATEST ENTRY · ${latestPost.id} ↗</a>` : ""}<a class="latest-entry" href="/resources/?reader=1">资源目录 ↗</a></div>` : ""}<div class="search-field"><span>⌕</span><input id="archive-search" type="search" autocomplete="off" placeholder="搜索标题、标签或正文" aria-label="检索档案"/><span class="key">ESC</span></div><div class="category-filters">${categories.map((c, i) => `<button data-filter="${escapeHtml(c)}" class="${c === filter ? "active" : ""}">${escapeHtml(c)}<small>${String(recordCount(c)).padStart(2, "0")}</small></button>`).join("")}<button class="sort-toggle" data-sort aria-label="切换档案排序">SORT ${sortOrder === "asc" ? `001→${String(records.length).padStart(3, "0")} ↑` : `${String(records.length).padStart(3, "0")}→001 ↓`}</button></div><div class="view-switch">${mode==='archive'?'<button data-action="apply-array">在阵列中查看</button>':''}<button data-view-mode="list">列表</button><button data-view-mode="covers">封面</button></div><div class="result-header"><span>FILE / 档案</span><span>DEPARTMENT / 科室</span><span>ACCESS</span></div><div id="search-results" class="search-results"></div><div class="modal-bottom"><span id="result-count"></span><span>INTERNAL DATABASE <i>●</i> CONNECTED</span></div>`}</section></div>`;
   const backdrop = $(".modal-backdrop");
   backdrop.hidden = true;
   modalTransition = new SurfaceTransition(backdrop, $(".terminal-modal"));
@@ -973,9 +1070,11 @@ function renderModal() {
   if (modal !== "settings") {
     $<HTMLInputElement>("#archive-search").value = searchQuery;
     renderResults();
+    changeDirectoryView(directoryView);
     $("#search-results").scrollTop = directoryScroll;
+    $(".terminal-modal").scrollTop = directoryPanelScroll;
     requestAnimationFrame(() => {
-      if (backdrop.isConnected && !modalClosing) $("#archive-search").focus();
+      if (backdrop.isConnected && !modalClosing) $("#archive-search").focus({preventScroll:true});
     });
   } else
     requestAnimationFrame(() => {
@@ -995,7 +1094,7 @@ function renderResults() {
       ({ r }) =>
         (modal !== "saved" || saved.has(r.uid)) &&
         (filter === "全部档案" || r.category === filter) &&
-        `${r.id} ${r.title} ${r.en} ${r.department} ${r.lead} ${r.searchText}`
+        `${r.id} ${r.title} ${r.en} ${r.department} ${r.lead} ${r.tags.join(' ')} ${r.searchText}`
           .toLowerCase()
           .includes(searchQuery.toLowerCase()),
     );
@@ -1004,8 +1103,18 @@ function renderResults() {
     const right = Number(b.r.id.slice(2));
     return sortOrder === "asc" ? left - right : right - left;
   });
+  matches = sorted.map(({i})=>i);
+  const apply = document.querySelector<HTMLButtonElement>('[data-action="apply-array"]');
+  if (apply) apply.disabled = !matches.length;
+  if (scene) scene.matches = searchQuery || filter!=='全部档案' || modal==='saved' ? new Set(matches) : undefined;
+  const highlight = (title:string) => {
+    const offset = title.toLowerCase().indexOf(searchQuery.toLowerCase());
+    if (!searchQuery || offset < 0) return escapeHtml(title);
+    return escapeHtml(title.slice(0,offset)) + '<mark>' + escapeHtml(title.slice(offset,offset+searchQuery.length)) +
+      '</mark>' + escapeHtml(title.slice(offset+searchQuery.length));
+  };
   const rowMarkup = ({ r, i }: { r: (typeof records)[number]; i: number }) =>
-    `<button class="result-row" data-result="${i}"><span class="result-name"><b>${r.id}</b><span>${escapeHtml(r.title)}<small>${escapeHtml(r.en)}</small><em class="result-summary">${escapeHtml(r.abstract)}</em></span>${saved.has(r.uid) ? "<i>＋</i>" : ""}</span><span>${escapeHtml(r.department)}</span><span>${r.clearance === "RESTRICTED" ? "CATALOG ONLY" : "AUTHORIZED"} <i>↗</i></span></button>`;
+    `<button class="result-row" data-result="${i}">${directoryView==='covers' ? (r.cover ? `<img loading="lazy" src="${escapeHtml(r.cover)}" alt="">` : `<span class="grid-placeholder">${escapeHtml(r.category)} / ${r.id}</span>`) : ''}<span class="result-name"><b>${r.id}</b><span>${highlight(r.title)}<small>${escapeHtml(r.en)}　${readStatus(r)}</small><em class="result-summary">${escapeHtml(r.abstract)}</em></span>${saved.has(r.uid) ? "<i>＋</i>" : ""}</span><span>${escapeHtml(r.department)}</span><span>${r.clearance === "RESTRICTED" ? "CATALOG ONLY" : "AUTHORIZED"} <i>↗</i></span></button>`;
   $("#search-results").innerHTML = sorted.length
     ? sorted.map(rowMarkup).join("")
     : `<div class="empty-results"><span>∅</span><strong>${modal === "saved" && !searchQuery ? "尚无收藏档案" : "没有匹配的档案"}</strong><p>${modal === "saved" && !searchQuery ? "读取档案时，选择 SAVE ARCHIVE 将其保存在此处。" : "尝试其他名称、档案编号，或切换科室分类。"}</p><button data-action="reset-search">${modal === "saved" ? "查看全部档案 →" : "重置检索 →"}</button></div>`;
@@ -1038,11 +1147,12 @@ function motionPreferenceNoteMarkup() {
   return `<div id="motion-preference-note" class="motion-preference-note"><p>${motionSummary(prefs.motion)}</p><span>预设：${preset === "full" ? "完整动画" : preset === "reduced" ? "减少动画" : "自定义"} · 选择会保存在本站</span>${allEnabled ? "" : '<button data-action="enable-motion">启用完整动画并重播 ↻</button>'}</div>`;
 }
 function settingsMarkup() {
-  return `<h2>SYSTEM SETTINGS<small>终端偏好设置</small></h2><p class="settings-intro">JOYCE MOORE <span>·</span> SESSION AUTHORIZED</p>${isWallpaper ? '<p class="wallpaper-settings-note">每次启动都会读取 Wallpaper Engine 中的设置。在此修改仅对当前运行生效，无法持久保存；如需保留，请在 Wallpaper Engine 的壁纸属性中调整。</p>' : ""}<div class="settings-list">${themeSettingsMarkup(prefs.colorTheme === "dark")}${!isWallpaper ? `<label><div><strong>SUPER PERFORMANCE</strong><span>降低三维画质和渲染分辨率，保留完整动效；关闭后恢复原画质</span></div><input type="checkbox" data-pref="superPerformance" ${prefs.superPerformance ? "checked" : ""}/><i class="toggle"></i></label>` : ""}${workbench?.settingsMarkup() ?? ""}${audioSettingsMarkup(prefs)}</div>${motionPreferenceNoteMarkup()}${motionSettingsMarkup(prefs.motion, prefs.motionPreset)}${qualityMarkup(prefs.rendering)}${pwaSettingsMarkup()}<div class="settings-shortcuts">${isWallpaper ? "<span>DESKTOP CONTROLS</span><p>拖动阵列或点击界面按钮浏览档案。桌面模式下，方向键与滚轮可能无法传入壁纸。</p>" : "<span>KEYBOARD CONTROLS</span><p><kbd>←</kbd><kbd>→</kbd> 切列 <kbd>↑</kbd><kbd>↓</kbd> 选档 <kbd>ENTER</kbd> 读取 <kbd>/</kbd> 检索 <kbd>ESC</kbd> 返回</p>"}</div><div class="settings-bottom">${!isWallpaper && document.fullscreenEnabled ? '<button data-action="fullscreen">FULLSCREEN <span>↗</span></button>' : ""}<button data-action="restart">REINITIALIZE SYSTEM <span>↻</span></button></div><div class="modal-bottom"><span>ANALYSIS OS / 1.0 · 使用 MiSans 字体（小米） <a href="${assetUrl("fonts/MiSans-license.pdf")}" target="_blank" rel="noopener">字体许可</a></span><span>POWERED BY RHINE LAB</span></div>`;
+  return `<h2>SYSTEM SETTINGS<small>终端偏好设置</small></h2><p class="settings-intro">JOYCE MOORE <span>·</span> SESSION AUTHORIZED</p>${isWallpaper ? '<p class="wallpaper-settings-note">每次启动都会读取 Wallpaper Engine 中的设置。在此修改仅对当前运行生效，无法持久保存；如需保留，请在 Wallpaper Engine 的壁纸属性中调整。</p>' : ""}<div class="settings-list"><label><div><strong>自动恢复阅读</strong><span>在本机记住阅读位置和解密状态</span></div><input type="checkbox" data-resume ${resumeEnabled() ? 'checked' : ''}></label><div class="theme-settings"><div class="theme-choices"><button data-action="clear-search">清除检索</button><button data-action="clear-reading">清除阅读记录</button>${mode === 'detail' ? `<a href="${escapeHtml(records[selected].route)}?reader=1">轻量阅读 ↗</a>` : ''}</div></div>${themeSettingsMarkup(prefs.colorTheme === "dark")}${!isWallpaper ? `<label><div><strong>SUPER PERFORMANCE</strong><span>降低三维画质和渲染分辨率，保留完整动效；关闭后恢复原画质</span></div><input type="checkbox" data-pref="superPerformance" ${prefs.superPerformance ? "checked" : ""}/><i class="toggle"></i></label>` : ""}${workbench?.settingsMarkup() ?? ""}${audioSettingsMarkup(prefs)}</div>${motionPreferenceNoteMarkup()}${motionSettingsMarkup(prefs.motion, prefs.motionPreset)}${qualityMarkup(prefs.rendering)}${pwaSettingsMarkup()}<div class="settings-shortcuts">${isWallpaper ? "<span>DESKTOP CONTROLS</span><p>拖动阵列或点击界面按钮浏览档案。桌面模式下，方向键与滚轮可能无法传入壁纸。</p>" : "<span>KEYBOARD CONTROLS</span><p><kbd>←</kbd><kbd>→</kbd> 切列 <kbd>↑</kbd><kbd>↓</kbd> 选档 <kbd>ENTER</kbd> 读取 <kbd>/</kbd> 检索 <kbd>ESC</kbd> 返回</p>"}</div><div class="settings-bottom">${!isWallpaper && document.fullscreenEnabled ? '<button data-action="fullscreen">FULLSCREEN <span>↗</span></button>' : ""}<button data-action="restart">REINITIALIZE SYSTEM <span>↻</span></button></div><div class="modal-bottom"><span>ANALYSIS OS / 1.0 · 使用 MiSans 字体（小米） <a href="${assetUrl("fonts/MiSans-license.pdf")}" target="_blank" rel="noopener">字体许可</a></span><span>POWERED BY RHINE LAB</span></div>`;
 }
 
 document.addEventListener("input", (e) => {
   const slider = e.target as HTMLInputElement;
+  if (slider.hasAttribute('data-resume')) storePreference('sakura-resume',slider.checked);
   if (slider.dataset.quality) {
     const output = document.querySelector<HTMLOutputElement>(
       `[data-quality-output="${slider.dataset.quality}"]`,
@@ -1162,9 +1272,16 @@ document.addEventListener("click", (e) => {
     select(Number(el.dataset.select));
     return;
   }
+  if (el.dataset.viewMode) {
+    changeDirectoryView(el.dataset.viewMode);
+    renderResults();
+    return;
+  }
   if (el.dataset.result) {
+    const returnTo = mode === 'archive' ? modal : null;
     const index = Number(el.dataset.result);
     closeModal(() => {
+      if (returnTo) history.replaceState({directory:returnTo}, '');
       navigateRecord(index);
     });
     return;
@@ -1201,6 +1318,27 @@ document.addEventListener("click", (e) => {
     setMode("archive");
     audio.play("confirm");
   }
+  if (action === "clear-array" && beforeFilter) {
+    const {index} = beforeFilter;
+    resetArray();
+    select(index);
+    return;
+  }
+  if (action === "apply-array") {
+    const indices = matches.slice();
+    closeModal(()=>applyArray(indices));
+    return;
+  }
+  if (action === "home" || action === "start-page") {
+    restoreSelection = undefined;
+    resetArray();
+    searchQuery = "";
+    filter = "全部档案";
+    directoryScroll = 0;
+    setMode("archive");
+    history.replaceState({}, "", "/");
+    select(0);
+  }
   if (action === "prev") stepFile(-1);
   if (action === "next") stepFile(1);
   if (action === "column-prev") stepColumn(-1);
@@ -1214,11 +1352,13 @@ document.addEventListener("click", (e) => {
     viewer ??= new ModelViewer(
       $("#stage"),
       () => {
+        releaseLayer("model");
         audio.setScene(mode);
         audio.play("page-close");
       },
       (sound) => audio.play(sound === "tick" ? "ui-tick" : sound),
     );
+    pushLayer("model", () => viewer?.close());
     audio.setScene("viewer");
     viewer.setSuperPerformance(superPerformanceEnabled());
     viewer.setQuality(effectiveRenderQuality());
@@ -1232,14 +1372,35 @@ document.addEventListener("click", (e) => {
     );
     audio.play("page-open");
   }
+  if (action === "continue") {
+    const r = lastRead();
+    if (r) closeModal(() => navigateRecord(records.indexOf(r)));
+  }
   if (action === "prev-file") stepFileInDetail(-1);
   if (action === "next-file") stepFileInDetail(1);
-  if (action === "directory") {
+  if (action === "directory" || action === "library") {
     openModal("search");
     return;
   }
-  if (action === "back") {
-    setMode("archive");
+  if (action === "clear-search") {
+    searchQuery = "";
+    filter = "全部档案";
+    directoryScroll = directoryPanelScroll = 0;
+    storePreference("sakura-directory", null);
+    notify("已清除上次检索");
+  }
+  if (action === "clear-reading") {
+    clearReading();
+    notify("已清除阅读进度与解密记录");
+  }
+  if (action === "back" || action === "dismiss") {
+    if (action === "back" && activeTab !== "overview") setTab("overview");
+    else if (action === 'dismiss' && history.state?.internal) {
+      setMode('archive');
+    } else if (history.state?.fromArchive || history.state?.internal) {
+      skipDirectory = action === "dismiss";
+      history.back();
+    } else setMode("archive");
     audio.play("back");
   }
   if (action === "search" || action === "saved" || action === "settings") {
@@ -1302,8 +1463,9 @@ document.addEventListener("keydown", (e) => {
     if (modal) closeModal();
     else if (mode === "detail" || (mode === "boot" && ready)) {
       const sound = mode === "detail" ? "back" : "ui-tick";
-      setMode("archive");
-      audio.play(sound);
+      if (mode === 'detail') $('[data-action="back"]').click();
+      else setMode("archive");
+      if (sound !== "back") audio.play(sound);
     }
     return;
   }
@@ -1329,6 +1491,10 @@ document.addEventListener("keydown", (e) => {
       first?.focus();
     }
     return;
+  }
+  if (typing && modal && e.key === "Enter" && !e.isComposing && (e.target as HTMLElement).id === "archive-search") {
+    e.preventDefault();
+    document.querySelector<HTMLButtonElement>(".result-row")?.focus();
   }
   if (typing || modal || !ready) return;
   if (
@@ -1526,7 +1692,7 @@ function frame(ms: number) {
   presentationFrameTime = ms;
   if (mode === "detail") {
     if (presentation.fallback && !clearedByFallback) {
-      documentDecryption.reset($("#detail-content"), true);
+      documentDecryption.reset($(".sheet-heading"), true);
       clearedByFallback = true;
     }
     if (scene) documentDecryption.update(
@@ -1592,6 +1758,7 @@ function bindScene(scene: ArchiveScene, cell?: { lane: number; row: number }) {
     if (mode !== "archive" || modal || viewer?.isOpen) return;
     select(i, cell ? { cell } : undefined);
   };
+  scene.onActivate = openFile;
   scene.onNavigate = (axis, direction) => {
     if (mode !== "archive" || modal || viewer?.isOpen) return;
     if (axis === "lane") stepColumn(direction);
@@ -1658,7 +1825,7 @@ function releaseThree() {
     $("#detail-content").style.opacity = "1";
     $("#detail-content").style.translate = "0 0";
     $("#detail-content").inert = false;
-    documentDecryption.reset($("#detail-content"), true);
+    documentDecryption.reset($(".sheet-heading"), true);
   }
   threeState = "off";
   syncThreeButton();
@@ -1795,7 +1962,12 @@ function completeStartup(silent: boolean) {
     setMode("archive");
   if (reviewParams.get("scene") === "detail") setMode("detail");
   if (resumeCheckpoint) setMode('archive');
-  startBlog();
+  const direct = startBlog();
+  const recent = resumeEnabled() && preference<{at:number;uid:string}|null>('sakura-recent', null);
+  if (!direct && !resumeCheckpoint && !reviewParams.size && location.pathname === '/' && recent && Date.now()-recent.at < 600000) {
+    const index = records.findIndex(r => r.uid === recent.uid);
+    if (index >= 0) navigateRecord(index);
+  }
   if (resumeCheckpoint) {
     const index = records.findIndex(r => r.uid === resumeCheckpoint!.uid);
     if (index >= 0) {
@@ -1979,9 +2151,16 @@ if (isWallpaper) {
       });
   });
 }
+let skipDirectory = false;
+installReading($("#detail-content"), stepFileInDetail);
 initBlog({
   open: index => { closeModal(() => navigateRecord(index)); },
-  overview: () => setMode('archive'),
+  overview: () => closeModal(() => {
+    setMode('archive');
+    const directory = history.state?.directory;
+    if (!skipDirectory && (directory === 'search' || directory === 'saved')) openModal(directory);
+    skipDirectory = false;
+  }),
   body: () => setTab('overview'),
   music: playing => { musicSuppressed = playing; configureAudio(); },
   notify,

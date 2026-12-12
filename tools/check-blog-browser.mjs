@@ -12,7 +12,7 @@ const errors = [], failures = [];
 page.on('pageerror', e => errors.push(e.message));
 page.on('response', response => { if (response.status() >= 400 && response.url().startsWith(base)) failures.push(`${response.status()} ${response.url()}`); });
 const ready = () => page.waitForFunction(() => window.rhine?.stats().ready && window.rhine.stats().startup === 'started', null, { timeout: 60000 });
-const visibleDetail = () => page.locator('#detail-content').waitFor({ state: 'visible' });
+const visibleDetail = () => page.locator('#detail-content .blog-prose:not([aria-busy])').first().waitFor({ state: 'visible' });
 try {
   await page.goto(base); await ready();
   await page.screenshot({ path: 'artifacts/rhine/desktop-archive.png' });
@@ -55,6 +55,7 @@ try {
   assert.equal(await page.locator('.blog-gallery img').count(), 50);
   await page.locator('.blog-tags a').first().click();
   assert.equal(new URL(page.url()).pathname, '/gallery/%E5%B0%8F%E7%BC%98/');
+  await visibleDetail();
   assert.equal(await page.locator('.blog-gallery img').count(), 11);
   await page.goto(base + '/resources/?reader=1');
   assert.equal(await page.locator('#static-content .resource-item').count(), 10);

@@ -13,3 +13,12 @@
 .gallery-viewer[data-image-state="loading"] img { opacity: .35; }
 @media (max-width: 600px) { .gallery-viewer { box-sizing: border-box; width: calc(100vw - 16px); padding: 12px; } .gallery-viewer button, .gallery-viewer a { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .gallery-viewer img { transition: none; } }
+
+.gallery-viewer[open] { margin:auto; color:var(--theme-ink,#252820);background:var(--theme-panel,#e8e5e1); }
+.gallery-viewer figure { overflow:hidden; }
+.gallery-viewer img { touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none; }
+.gallery-viewer figcaption { position:relative;background:var(--theme-panel,#e8e5e1); }
+@media(max-width:600px) {
+  .gallery-viewer header,.gallery-viewer footer {gap:4px;font-size:13px}
+  .gallery-viewer button,.gallery-viewer a {padding:5px}
+}

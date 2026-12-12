@@ -1,0 +1,77 @@
+#stage { --px:calc(1px / var(--stage-scale)) }
+.record-room, #stage .blog-player {
+  --album:#b88954;
+  background:radial-gradient(ellipse at 15% 35%,color-mix(in srgb,var(--album) 34%,transparent),transparent 69%), var(--theme-panel);
+  color:var(--theme-ink);
+  border:1px solid rgba(var(--theme-ink-rgb),.17);
+}
+.record-room { padding:1.5em 0 1em; text-align:center; overflow:hidden }
+.record-rail { position:relative; perspective:900px; height:clamp(135px,24vw,270px); touch-action:pan-y }
+#stage .blog-prose .record-rail button {
+  position:absolute; top:0; left:50%; height:100%; aspect-ratio:1; margin:0; padding:4px;
+  border:1px solid #ffffff85; background:#ffffff33; box-shadow:0 12px 24px #16101025;
+  transform:translateX(calc(-50% + 79% * var(--offset))) translateZ(calc(-85px * var(--depth))) rotateY(calc(-22deg * var(--offset)));
+  z-index:calc(3 - var(--depth)); transition:transform .56s cubic-bezier(.17,.74,.22,1),filter .4s;
+  filter:brightness(calc(1 - var(--depth)*.16));
+}
+.record-rail img {width:100%;height:100%;object-fit:cover;pointer-events:none}
+.record-copy {padding:1.5em 1em 0}
+.record-copy small {letter-spacing:.18em;font-size:.68em}
+#stage .record-copy h3,#stage #detail-content .record-copy p {margin:.2em 0}
+#stage #detail-content .record-copy p {font-size:.85em;opacity:.8}
+.record-copy a {font-size:.75em;margin-left:1.6em}
+#stage .record-copy button {background:var(--theme-ink);color:var(--theme-panel);padding:0 1.6em;border:0}
+#stage[data-layout] .blog-player:not([hidden]) {
+  position:absolute; inset:auto 0 max(8px,env(safe-area-inset-bottom)); width:min(94%,calc(490 * var(--px))); margin:auto;
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.75em;
+  padding:.45em .8em; font-size:calc(14 * var(--px)); box-shadow:0 12px 50px #16161624; z-index:14;
+}
+#stage .blog-player [data-expand] {position:relative;width:3em;aspect-ratio:1;isolation:isolate}
+.album-art {display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;animation:record-turn 22s linear infinite paused}
+.playing .album-art {animation-play-state:running}
+#stage .blog-player-controls {display:flex;align-items:center;margin:0;gap:.4em}
+#stage .blog-player button {font-size:.94em;min-width:2.7em;min-height:3em}
+#stage .blog-player strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1em}
+#stage .blog-player small {font-size:.8em}
+.blog-player:not(.expanded) :is(.music-extras,[data-player-note],[data-collapse],.spectrum) {display:none}
+#stage:not([data-layout=portrait]):has(.blog-player:not([hidden])) #detail-ui {--lower:calc(78 * var(--px))}
+#stage:has(.blog-player:not([hidden])) .system-footer {visibility:hidden}
+#stage[data-layout] .blog-player.expanded:not([hidden]) {
+  inset:0; width:min(94%,calc(880 * var(--px))); height:fit-content; max-height:91%; overflow:auto;
+  padding:2.75em; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4em 3em;
+  box-shadow:0 0 0 200vmax #0f101678,0 20px 70px #14121055;
+}
+#stage .blog-player.expanded [data-expand] {width:100%;max-width:24em;margin:auto;border-radius:50%;background:repeating-radial-gradient(#171719,#262629 2px,#141412 4px);box-shadow:0 14px 34px #0004,inset 0 0 0 4px #ccc6}
+.expanded .album-art {width:60%;height:60%;margin:auto}
+#stage .expanded strong {white-space:normal;font-size:1.65em}
+.expanded .music-info {line-height:1.8;min-width:0}
+.expanded [data-player-note] {font-size:.95em;white-space:pre-line;line-height:2;margin-top:1em}
+#stage .expanded .blog-player-controls,.music-extras {grid-column:1/-1;justify-content:center;text-align:center}
+#stage .expanded .blog-player-controls {gap:1.3em}
+#stage .expanded [data-player-toggle] {background:var(--theme-ink);color:var(--theme-panel);padding:0 1.7em}
+#stage .expanded [data-repeat] {margin-left:1em}
+.spectrum {display:flex;gap:3px;align-items:center;height:2.5em;margin-top:1em}
+.spectrum i {height:100%;width:4px;transform:scaleY(.05);background:var(--theme-ink);opacity:.6}
+#stage .player-queue ol {text-align:left}
+@keyframes record-turn {to{transform:rotate(360deg)}}
+#stage.reduce-motion :is(.album-art,.record-rail button) {animation:none;transition:none}
+@media(max-width:650px){
+  #stage[data-layout] .blog-player:not([hidden]) {font-size:12px;gap:.4em}
+  #stage[data-layout] .blog-player.expanded:not([hidden]) {grid-template-columns:1fr;text-align:center;padding:1.7em;font-size:14px;gap:.8em}
+  #stage .blog-player.expanded [data-expand] {width:min(60vw,28vh)}
+  .spectrum {justify-content:center;height:1.4em}
+  #stage .expanded .blog-player-controls {gap:.5em}
+  #stage .expanded [data-collapse] {position:absolute;top:1em;left:1em}
+  #stage .expanded [data-player-close] {position:absolute;top:1em;right:1em}
+  .expanded [data-player-note] {font-size:.9em}
+}
+
+#stage[data-layout=desktop] .record-rail {height:clamp(155px,21vw,235px)}
+#stage[data-layout=desktop] .record-room {padding-top:1em}
+#stage[data-layout=desktop] .record-copy {padding-top:1em}
+#stage .blog-player.expanded:before {content:'';position:absolute;inset:0;pointer-events:none;border:1px solid #fff3}
+#stage:not(.reduce-motion) .blog-player.expanded.playing { animation:ambient 13s ease-in-out infinite alternate }
+@keyframes ambient {from {background-size:100% 100%} to {background-size:145% 125%}}
+@media(prefers-reduced-motion:reduce) {
+  #stage .blog-player, #stage .album-art {animation:none!important}
+}

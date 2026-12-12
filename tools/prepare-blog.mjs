@@ -72,6 +72,7 @@ function add(route, title, category, html, extra = {}) {
     route, kind: 'page', html: clean(html), tags: [], comments: false, ...extra,
   };
   record.searchText = [record.title, record.department, ...record.tags, text(record.html)].join(' ');
+  if (route === '/about/') record.cover = '/img/avatar.jpg';
   records.push(record);
   pages.push({ route, recordId: record.id, title, html: record.html, description: record.abstract });
   return record;
@@ -133,18 +134,43 @@ const $gallery = load(gallery.html);
 const images = $gallery('img').map((_, el) => ({ src: $gallery(el).attr('src'), alt: $gallery(el).attr('alt') || '', series: ($gallery(el).attr('alt') || '').replace(/\d+$/, '') })).get();
 const imageGrid = items => `<div class="blog-gallery">${items.map(i => `<a href="${e(i.src)}" target="_blank" rel="noopener"><figure><img src="${e(i.src)}" alt="${e(i.alt)}" loading="lazy"><figcaption>${e(i.alt)}</figcaption></figure></a>`).join('')}</div>`;
 const series = [...new Set(images.map(i => i.series))];
-add('/gallery/', '影像收藏', '影像档案', `<nav class="blog-tags">${series.map(s => `<a href="/gallery/${encodeURIComponent(s)}/">${e(s)}</a>`).join('')}</nav>${imageGrid(images)}`, { en: 'VISUAL ARCHIVE', abstract: `${images.length} 张影像，${series.length} 个系列。`, kind: 'gallery' });
-for (const s of series) add(`/gallery/${s}/`, s, '影像档案', imageGrid(images.filter(i => i.series === s)), { kind: 'gallery', en: 'VISUAL COLLECTION', abstract: `${s}系列 · ${images.filter(i => i.series === s).length} 张影像` });
+add('/gallery/', '影像收藏', '影像档案', `<nav class="blog-tags">${series.map(s => `<a href="/gallery/${encodeURIComponent(s)}/">${e(s)}</a>`).join('')}</nav>${imageGrid(images)}`, { en: 'VISUAL ARCHIVE', cover: images[0]?.src, abstract: `${images.length} 张影像，${series.length} 个系列。`, kind: 'gallery' });
+for (const s of series) add(`/gallery/${s}/`, s, '影像档案', imageGrid(images.filter(i => i.series === s)), { kind: 'gallery', cover: images.find(i => i.series === s)?.src, en: 'VISUAL COLLECTION', abstract: `${s}系列 · ${images.filter(i => i.series === s).length} 张影像` });
 
 const tracks = await json('source/_data/tracks.json');
+// The local collection uses ID3v2.3 APIC frames. No full MP3 download for shelf art.
+async function albumCover(track) {
+  if (!/^\/music\/[\w.-]+\.mp3$/.test(track.src)) return;
+  const bytes = await readFile('source' + track.src);
+  if (bytes.toString('ascii',0,3) !== 'ID3' || bytes[3] !== 3) return;
+  const end = 10 + bytes.subarray(6,10).reduce((size,b) => size * 128 + b, 0);
+  for (let offset = 10; offset + 10 <= Math.min(end,bytes.length);) {
+    const size = bytes.readUInt32BE(offset + 4);
+    if (!size || offset + 10 + size > end) break;
+    const name = bytes.toString('ascii', offset, offset + 4);
+    offset += 10 + size;
+    if (name !== 'APIC') continue;
+    const frame = bytes.subarray(offset-size,offset);
+    const jpg = frame.indexOf(Buffer.from([255,216,255]));
+    const png = frame.indexOf(Buffer.from([137,80,78,71,13,10,26,10]));
+    if (jpg < 0 && png < 0) continue;
+    const art = frame.subarray(png < 0 ? jpg : png);
+    const hash = createHash('sha256').update(art).digest('hex').slice(0,16);
+    const url = `/img/album-${hash}.${png < 0 ? 'jpg' : 'png'}`;
+    await writeFile(output + url, art);
+    return url;
+  }
+}
+for (const t of tracks) t.art = await albumCover(t);
+
 const discovery = await json('source/_data/discovery.json');
 const comments = await json('source/_data/netease-comments.json');
 const stats = await json('source/_data/netease-stats.json');
 const trackList = items => `<div class="blog-tracks">${items.map(t => `<section><small>${e(t.artist)}</small><h3>${e(t.title)}</h3><p>${e(t.about)}</p><button type="button" data-blog-play="${e(t.id)}">播放 ↗</button>${t.sourceUrl ? ` <a href="${e(t.sourceUrl)}" target="_blank" rel="noopener">${e(t.source)}</a> · <a href="${e(t.licenseUrl)}" target="_blank" rel="noopener">${e(t.licenseLabel)}</a>` : ` <a href="/listening/${e(t.id)}/">曲目档案 →</a>`}</section>`).join('')}</div>`;
-add('/listening/', '私人听歌室', '音乐档案', `<p data-netease-comments-updated="${e(comments.updatedAt)}">随手放一首，带着音乐读一篇旧文。</p><p><a href="/listening/discovery/">开放音乐</a> · <a href="/listening/stats/">听歌记录</a> · <a href="https://music.163.com/#/playlist?id=2203036705" target="_blank" rel="noopener">网易云歌单 ↗</a></p>${trackList(tracks)}`, { en: 'LISTENING ROOM', kind: 'music' });
+add('/listening/', '私人听歌室', '音乐档案', `<p data-netease-comments-updated="${e(comments.updatedAt)}">随手放一首，带着音乐读一篇旧文。</p><p><a href="/listening/discovery/">开放音乐</a> · <a href="/listening/stats/">听歌记录</a> · <a href="https://music.163.com/#/playlist?id=2203036705" target="_blank" rel="noopener">网易云歌单 ↗</a></p>${trackList(tracks)}`, { en: 'LISTENING ROOM', cover: tracks[0]?.art, kind: 'music' });
 for (const t of tracks) {
   const hot = comments.tracks[t.id]?.comments || [];
-  add(`/listening/${t.id}/`, t.title, '音乐档案', `${trackList([t])}<p>${e(t.titleJa)} · ${e(t.meta)}</p><blockquote>${e(t.noteJa)}<br>${e(t.noteZh)}</blockquote><p><a href="https://music.163.com/#/song?id=${t.neteaseId}" target="_blank" rel="noopener">在网易云音乐打开 ↗</a></p><h3>听众留言</h3>${hot.map(c => `<blockquote><p>${e(c.content)}</p><footer>${e(c.nickname)} · ${e(c.date)} · ${c.likedCount} 赞</footer></blockquote>`).join('')}`, { en: 'MUSIC / SELECTION', kind: 'music', department: t.artist, abstract: t.about, trackId: t.id });
+  add(`/listening/${t.id}/`, t.title, '音乐档案', `${trackList([t])}<p>${e(t.titleJa)} · ${e(t.meta)}</p><blockquote>${e(t.noteJa)}<br>${e(t.noteZh)}</blockquote><p><a href="https://music.163.com/#/song?id=${t.neteaseId}" target="_blank" rel="noopener">在网易云音乐打开 ↗</a></p><h3>听众留言</h3>${hot.map(c => `<blockquote><p>${e(c.content)}</p><footer>${e(c.nickname)} · ${e(c.date)} · ${c.likedCount} 赞</footer></blockquote>`).join('')}`, { en: 'MUSIC / SELECTION', kind: 'music', department: t.artist, abstract: t.about, trackId: t.id, cover: t.art });
 }
 add('/listening/discovery/', '开放音乐', '音乐档案', trackList(discovery.tracks), { en: 'OPEN MUSIC', kind: 'music', date: discovery.updatedAt.slice(0, 10), abstract: '来自 Internet Archive 的开放授权录音，保留作者、来源和许可链接。' });
 const ranks = (title, items) => `<h3>${title}</h3><ol>${(items || []).map(t => `<li><a href="https://music.163.com/#/song?id=${t.songId}" target="_blank" rel="noopener">${e(t.title)}</a> — ${e(t.artist)}</li>`).join('')}</ol>`;

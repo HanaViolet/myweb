@@ -20,7 +20,7 @@ import { applyTextureQuality, resizeQuality } from "./quality-renderer";
 import { CardAppearance } from "./appearance";
 import { configureInternalOptics } from "./internal-optics";
 import { DecryptionController } from "./decryption";
-import { fileAtSlot, fileLocation, records } from "./data";
+import { archiveColumns, columnFiles, fileAtSlot, fileLocation, records } from "./data";
 import {
   cellKey,
   sameCell,
@@ -66,7 +66,7 @@ const ease = (t: number) => {
 const COVER_WIDTH = 4.55;
 const COVER_HEIGHT = 3.35;
 const COVER_Z = 0.12;
-const COVER_BLEND = 0.55;
+const COVER_BLEND = 0.88;
 const COVER_CANVAS_WIDTH = 1024;
 const COVER_CANVAS_HEIGHT = 756;
 export class ArchiveScene {
@@ -264,6 +264,8 @@ export class ArchiveScene {
   private aoKernelSize = 32;
   private displayHeight = 0;
   private layoutKind = "";
+  matches?: Set<number>;
+  onActivate?: () => void;
   onSelect?: (index: number, cell?: ArchiveCell) => void;
   onHover?: (index: number | null) => void;
   onNavigate?: (axis: "row" | "lane", direction: number) => void;
@@ -733,14 +735,16 @@ export class ArchiveScene {
   private rebaseCoordinates() {
     // Periodically reduce the logical coordinates while preserving every
     // relative position, spring velocity, ripple and idle phase.
+    const period = archiveColumns.length;
+    const count = columnFiles(((this.selectedCell.lane % period)+period)%period).length;
     const shift = {
       lane:
         Math.abs(this.selectedCell.lane) > 2048
-          ? Math.round((this.selectedCell.lane - 2) / 5) * 5
+          ? Math.round((this.selectedCell.lane - 2) / period) * period
           : 0,
       row:
         Math.abs(this.selectedCell.row) > 2048
-          ? Math.floor((this.selectedCell.row - 12) / 8) * 8
+          ? Math.floor((this.selectedCell.row - 12) / count) * count
           : 0,
     };
     if (!shift.lane && !shift.row) return;
@@ -903,7 +907,7 @@ export class ArchiveScene {
       img.decoding = "async";
       img.onload = () => {
         this.coverImages.set(url, img);
-        if (this.selectedIndex === index) this.drawCover(index);
+        if (records[this.selectedIndex]?.cover === cover) this.drawCover(this.selectedIndex);
       };
       img.onerror = () => this.coverImages.set(url, null);
       img.src = url;
@@ -1269,7 +1273,10 @@ export class ArchiveScene {
           }
         } else if (!moved) {
           const cell = this.pickCell(e.clientX, e.clientY);
-          if (cell) this.onSelect?.(fileAtCell(cell), cell);
+          if (cell) {
+            if (sameCell(cell, this.selectedCell)) this.onActivate?.();
+            else this.onSelect?.(fileAtCell(cell), cell);
+          }
         }
       }
       reset();
@@ -1567,6 +1574,7 @@ export class ArchiveScene {
       ? cinematic.zoom
       : THREE.MathUtils.lerp(this.detail, cameraTarget, detailBlend);
     const detail = this.detail;
+    this.coverMesh?.scale.setScalar(.75 + .25 * detail);
     // Keep the physical decryption timeline alive even when its model visuals
     // are disabled; the document mask uses the same timeline independently.
     this.decryption.update(dt, detail > .78 && this.lift.value > 3.3, false,
@@ -1834,7 +1842,8 @@ export class ArchiveScene {
       const { row, lane } = cell;
       if (hidden.has(cellKey(cell))) continue;
       const x = (lane - 2) * COLUMN_SPACING - trackX;
-      const y = -4.6 + field(row, lane) + hoverLift(cell) - this.presentationDrop(cell);
+      const emphasis = this.matches?.has(fileAtCell(cell)) ? .32 : 0;
+      const y = -4.6 + field(row, lane) + hoverLift(cell) + emphasis - this.presentationDrop(cell);
       const z = (row - 15.5) * ROW_SPACING + entryZ + this.rail.value;
       if (!fixed && !this.visibility.intersects(x, y, z)) continue;
 

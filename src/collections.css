@@ -1,0 +1,49 @@
+#stage .album-boxes { display:grid; grid-template-columns:repeat(4,1fr); gap:1em; margin-block:1em 2em }
+.album-boxes a { padding:.5em; background:color-mix(in srgb,var(--tint) 19%,transparent); border:1px solid #fff7; box-shadow:0 4px 0 var(--theme-panel),0 5px var(--tint),0 10px 25px #16121015; text-decoration:none; transition:transform .35s }
+.album-boxes img { width:100%; aspect-ratio:1.5; object-fit:cover }
+.album-boxes span {display:block; padding:.35em .4em 0; font-size:1.24em}
+.album-boxes small {opacity:.6}
+.album-boxes a:hover {transform:translateY(-5px) rotate(-1deg)}
+.exhibition-tools {display:flex;align-items:center;gap:.5em;flex-wrap:wrap;border-top:2px solid var(--tint);padding:.5em 0;font-size:.88em}
+.exhibition-tools [aria-pressed=true] {background:var(--theme-ink);color:var(--theme-paper)}
+#stage .blog-gallery {display:block;columns:3;column-gap:1em;padding:1em;background:linear-gradient(165deg,color-mix(in srgb,var(--tint) 18%,transparent),transparent)}
+#stage .blog-gallery a {display:block;break-inside:avoid;text-decoration:none;margin-bottom:.8em;transition:transform .35s}
+#stage .blog-gallery img {aspect-ratio:auto;height:auto;width:100%}
+#stage .blog-gallery a:hover {transform:scale(1.02)}
+#stage .blog-gallery.space {display:flex;overflow-x:auto;scroll-snap-type:x proximity;align-items:center;perspective:1300px;padding:1.5em 10%;gap:1em;scrollbar-width:thin}
+#stage .blog-gallery.space a {flex:0 0 60%;scroll-snap-align:center;transform:rotateY(-12deg);padding:8px;background:#fff3;box-shadow:0 12px 24px #15172029;border:1px solid #fff8}
+#stage .blog-gallery.space a:is(:hover,:focus-visible) {transform:rotateY(0)}
+#stage .blog-gallery.space img {max-height:calc(53vh / var(--stage-scale));object-fit:contain}
+.about-profile {display:grid;grid-template-columns:32% 1fr;gap:2em;align-items:center}
+#stage .blog-prose .identity {display:grid;border:none;perspective:800px;width:100%;aspect-ratio:3/4;margin:0;padding:0}
+.identity>span {grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;background:linear-gradient(130deg,#ffffff42,transparent 60%),var(--theme-field);border:1px solid #fff9;box-shadow:0 8px 30px #16101016;backface-visibility:hidden;transition:transform .6s;letter-spacing:.1em}
+.identity>span+span {transform:rotateY(180deg)}
+.identity[aria-pressed=true]>span:first-child {transform:rotateY(-180deg)}
+.identity[aria-pressed=true]>span+span {transform:rotateY(0)}
+#stage .identity img {width:68%;aspect-ratio:1;object-fit:cover}
+.identity strong {font-size:1.45em;letter-spacing:.15em}
+.identity small,.journal small,.about-interest-list small,.sakura-now__item>span {color:var(--theme-accent);letter-spacing:.12em;font-size:.77em}
+#stage .about-profile__copy h2 {margin:0}
+#stage .blog-prose:has(.identity)>section {margin-bottom:3em}
+.sakura-now__grid,.about-interest-list {display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.sakura-now__item,.about-interest-list article {background:var(--theme-panel);padding:1.15em;font-size:.86em;border-top:1px solid var(--theme-line)}
+.sakura-now__item {display:grid;gap:.4em;cursor:pointer}
+.sakura-now__item[aria-expanded=false] p,.sakura-now__item[aria-expanded=true] :is(strong,small) {display:none}
+.about-interest-list small,.journal small {margin-inline:1em}
+.journal a,.journal summary {display:block;padding:.7em 0;border-bottom:1px solid var(--theme-line);text-decoration:none;cursor:pointer}
+.journal summary:after {content:' ＋';float:right}
+.journal [open] summary:after {content:' −'}
+#stage .about-contact nav a {font-size:.9em}
+@media(max-width:660px){
+  #stage .album-boxes {grid-template-columns:repeat(2,1fr)}
+  #stage .blog-gallery {columns:2;padding:.5em;column-gap:.5em}
+  #stage .blog-gallery.space a {flex-basis:95%}
+  .about-profile,.sakura-now__grid,.about-interest-list {grid-template-columns:1fr;gap:.7em}
+  .about-profile__portrait {width:min(54vw,220px);margin:auto}
+  .journal small {display:block;margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  #stage:not(.reduce-motion) .identity>span:first-child:after {content:'';position:absolute;inset:0;background:linear-gradient(transparent 48%,#fff9 50%,transparent 52%);animation:verify 1.1s both;pointer-events:none}
+  @keyframes verify {from {transform:translateY(-48%)} to {transform:translateY(48%);opacity:0}}
+}
+#stage.reduce-motion :is(.identity>span,.album-boxes a,.blog-gallery a){transition:none}
