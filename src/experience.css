@@ -128,3 +128,52 @@
 #stage .mobile-dock a:not([aria-current]) {color:var(--theme-ink)}
 #stage .mobile-dock a[aria-current] {color:var(--theme-accent)}
 #stage [data-kind=post] .blog-prose img:not(a img) {cursor:zoom-in}
+
+/* A short landscape viewport needs room for the document and search results
+   even before the virtual keyboard has reduced the available height. */
+#stage #detail-content .sheet-heading {overflow:clip}
+#stage #detail-content .sheet-meta {margin-bottom:1em}
+#stage .sheet-tools [aria-busy=true] {color:var(--theme-accent)}
+@media(max-height:540px) and (orientation:landscape) {
+  #stage[data-layout=compact][data-mode=detail] :is(.brand,.powered,.system-footer) {display:none}
+  #stage[data-layout=compact][data-mode=detail] .system-nav {inset:0 var(--edge) auto auto;gap:6px;height:48px}
+  #stage[data-layout=compact][data-mode=detail] .settings-label {display:none}
+  #stage[data-layout=compact] #detail-ui {--tool-top:0px;--tool-height:48px;--lower:0px}
+  #stage[data-layout=compact] #detail-ui .sheet-tools {margin:0;width:calc(100% - 240px);padding-inline:var(--edge);gap:4px}
+  #stage[data-layout=compact] #detail-ui #detail-content {padding-top:10px}
+  #stage[data-layout=compact] #detail-content .detail-tabs {top:-10px}
+  #stage[data-layout=compact] .sheet-heading {display:flow-root}
+  #stage[data-layout=compact] .sheet-heading .sheet-cover {width:27%;float:left;margin-right:20px}
+  #stage[data-layout=compact] .sheet-cover img {height:80px}
+  #stage[data-layout=compact] .sheet-heading h1 {font-size:1.38em;margin-top:0}
+  #stage[data-layout=compact] .detail-kicker {margin-bottom:.65em}
+  #stage[data-layout=compact] .modal-backdrop:has(.view-switch) {padding:0}
+  #stage[data-layout=compact] .terminal-modal:has(.view-switch) {max-width:none;width:100%;padding-inline:22px}
+  #stage[data-layout=compact] .terminal-modal:has(.view-switch) :is(h2,.directory-meta,.result-header) {display:none}
+  #stage[data-layout=compact] .terminal-modal:has(.view-switch) .modal-top {padding:0}
+  #stage[data-layout=compact] .category-filters {gap:12px;flex-wrap:nowrap;overflow-x:auto;padding:0;scrollbar-width:thin}
+  #stage[data-layout=compact] .category-filters button {flex:none}
+  #stage[data-layout=compact] .view-switch {margin:0}
+  #stage[data-layout=compact] .search-field {height:44px}
+}
+@media(max-width:630px) and (max-height:540px) and (orientation:landscape) {
+  #stage[data-layout=compact] .sheet-tools span,#stage[data-layout=compact] .system-nav :is(.nav-cn,#saved-count) {display:none}
+  #stage[data-layout=compact] #detail-ui .sheet-tools {width:calc(100% - 180px);justify-content:space-between;padding-inline:6px}
+}
+
+@media(max-width:700px) {
+  #stage[data-layout=portrait] .terminal-modal:has(.view-switch) h2 {font-size:19px;margin:8px 0}
+  #stage[data-layout=portrait] .directory-meta {justify-content:flex-start;gap:5px 14px;margin-block:6px}
+  #stage[data-layout=portrait] .directory-meta>span {display:none}
+  #stage[data-layout=portrait] .category-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding:4px 0}
+  #stage[data-layout=portrait] .category-filters button {min-width:0;justify-content:center;white-space:nowrap}
+  #stage[data-layout=portrait] .category-filters .sort-toggle {grid-column:1/-1;justify-self:start;margin:0}
+  #stage[data-layout=portrait] .category-filters:has(.sort-toggle)+.view-switch:not(:has([data-action=apply-array])) {margin-top:-48px}
+  #stage[data-layout=portrait] .terminal-modal .result-header {display:none}
+  #stage[data-layout=portrait] .search-results {border-top:1px solid var(--theme-line)}
+  #stage[data-layout=portrait] .modal-top {padding-block:4px}
+}
+
+/* Hidden offstage items must not turn the stage into a scroll container on
+   focus changes. Reading and dialog panes own their own scrolling. */
+#viewport #stage, body #viewport { overflow:clip }

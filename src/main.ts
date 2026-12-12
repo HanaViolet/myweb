@@ -30,8 +30,8 @@ import {
   createRollingNumber,
   createRollingText,
 } from "@kitlangton/rolling-number";
-import { ArchiveScene } from "./scene";
-import { ModelViewer } from "./model-viewer";
+import type { ArchiveScene } from "./scene";
+import type { ModelViewer } from "./model-viewer";
 import { ContentTransition, SurfaceTransition, motionLanguage } from "./ui-transitions";
 import { BootSequence } from "./boot";
 import { loadBootWebfonts } from "./boot-lettering";
@@ -415,6 +415,16 @@ if (entry) {
 let audioPreview = false,
   audioPreviewRequest = 0;
 let scene: ArchiveScene | undefined;
+let loadingScene: Promise<void> | undefined;
+let sceneActiveUntil = 0;
+function wakeScene() { sceneActiveUntil = performance.now() + 5000; }
+let viewerRequest = 0;
+function cancelViewerRequest() {
+  viewerRequest++;
+  const button = $('[data-action="model-viewer"]');
+  button.textContent = "查看模型";
+  button.removeAttribute("aria-busy");
+}
 let threeState: "on" | "closing" | "off" | "loading" = "on";
 let resumeCell: { lane: number; row: number } | undefined;
 let resumeSelection = -1;
@@ -442,6 +452,7 @@ function effectiveRenderQuality() {
   return superPerformanceEnabled() ? superPerformanceQuality : prefs.rendering;
 }
 function savePrefs() {
+  wakeScene();
   saveAudioPrefs();
   if (!motionActive("rollingText"))
     rollingTitles.forEach((title) => title.finish());
@@ -503,6 +514,7 @@ function savePrefs() {
 }
 let previousLayout = "";
 function fit() {
+  wakeScene();
   const stage = $("#stage");
   const viewport = $("#viewport");
   const coarse = matchMedia("(pointer: coarse)").matches;
@@ -594,6 +606,8 @@ function setMode(next: Mode) {
   const previousMode = mode;
   if (next !== "detail") document.querySelectorAll(".mobile-dock [aria-current]").forEach(a=>a.removeAttribute("aria-current"));
   if (mode === 'detail' && next !== mode) {
+    cancelViewerRequest();
+    if (!isWallpaper && !scene) void ensureScene();
     flushReading();
     updateSelection();
     storePreference('sakura-recent', null);
@@ -851,7 +865,14 @@ function toggleSaved() {
 let coverMotion: Animation | undefined;
 function unfoldCover(opening:boolean) {
   const cover = document.querySelector<HTMLElement>('.sheet-cover');
-  if (!scene || !cover || !motionActive('surfaceTransitions') || $("#detail-content").scrollTop > 30) return;
+  if (!cover || !motionActive('surfaceTransitions') || $("#detail-content").scrollTop > 30) return;
+  if (!scene || $("#stage").dataset.layout !== 'desktop') {
+    coverMotion?.cancel();
+    coverMotion = cover.animate([{clipPath:'inset(0 16%)',opacity:.6},{clipPath:'inset(0)',opacity:1}],
+      {duration: opening && $("#detail-content").dataset.reveal !== 'short' ? 420 : 160,
+       direction:opening ? 'normal' : 'reverse', easing:'ease-out'});
+    return;
+  }
   const stage = $("#stage");
   const bounds = stage.getBoundingClientRect();
   const ratio = bounds.width/stage.clientWidth;
@@ -860,7 +881,7 @@ function unfoldCover(opening:boolean) {
   const [x,y] = scene.projectCard(0,1.85);
   const [left] = scene.projectCard(-2.27,1.85);
   const [right] = scene.projectCard(2.27,1.85);
-  const dx = x - (rect.x + rect.width/2 - bounds.x)/ratio;
+  const dx = Math.max(-rect.width/ratio*.35,Math.min(rect.width/ratio*.35,x - (rect.x + rect.width/2 - bounds.x)/ratio));
   const dy = y - (rect.y + rect.height/2 - bounds.y)/ratio;
   const scale = Math.max(.16,Math.min(.72,Math.abs(right-left)*ratio/rect.width));
   if (![dx,dy,scale].every(Number.isFinite)) return;
@@ -873,6 +894,8 @@ function unfoldCover(opening:boolean) {
 }
 let lastDetailOpen = -Infinity;
 function renderDetail() {
+  cancelViewerRequest();
+  wakeScene();
   if (pendingRestore) { pendingRestore = false; resumeCheckpoint = null; }
   tabScroll.clear();
   tabTransition.cancel();
@@ -988,6 +1011,20 @@ function applyArray(indices:number[]) {
 
 let directoryView = preference('sakura-directory-view','list');
 let directoryPanelScroll = 0;
+// The collection and the full catalog share a renderer, not a search session.
+function currentDirectory() {
+  return {searchQuery,filter,sortOrder,directoryScroll,directoryPanelScroll};
+}
+let catalogState: ReturnType<typeof currentDirectory> | undefined;
+let savedState: ReturnType<typeof currentDirectory> = {
+  searchQuery:'',filter:'全部档案',sortOrder:'asc',directoryScroll:0,directoryPanelScroll:0
+};
+function exitSaved() {
+  if (!catalogState) return;
+  savedState = currentDirectory();
+  ({searchQuery,filter,sortOrder,directoryScroll,directoryPanelScroll} = catalogState);
+  catalogState = undefined;
+}
 function changeDirectoryView(view:string) {
   directoryView = view;
   storePreference('sakura-directory-view',view);
@@ -1010,6 +1047,8 @@ function loadSearchIndex() {
 function openModal(kind: NonNullable<typeof modal>) {
   if (!ready) return;
   if (!modal) {
+    cancelViewerRequest();
+    pushLayer('modal', () => closeModal());
     previousFocus = document.activeElement as HTMLElement;
     modalSiblings = [...$("#stage").children]
       .filter(
@@ -1019,6 +1058,10 @@ function openModal(kind: NonNullable<typeof modal>) {
       .map((node) => ({ node, inert: node.inert }));
     modalSiblings.forEach(({ node }) => (node.inert = true));
   }
+  if (kind === 'saved' && !catalogState) {
+    catalogState = currentDirectory();
+    ({searchQuery,filter,sortOrder,directoryScroll,directoryPanelScroll} = savedState);
+  } else if (kind !== 'saved') exitSaved();
   modalClosing = false;
   modal = kind;
   if (kind !== 'settings') loadSearchIndex();
@@ -1031,14 +1074,17 @@ function closeModal(afterClose?: () => void) {
     return;
   }
   if (modalClosing) return;
-  if (mode === 'archive' && history.state?.directory) history.replaceState({}, '');
+  const popped = releaseLayer('modal');
   if (modal === 'search' && resumeEnabled()) storePreference("sakura-directory",{query:searchQuery,category:filter,order:sortOrder});
   if (modal !== "settings") directoryPanelScroll = $(".terminal-modal").scrollTop;
   directoryScroll = document.querySelector("#search-results")?.scrollTop ?? directoryScroll;
   if (scene) scene.matches = undefined;
   modalClosing = true;
   audio.play("page-close");
-  modalTransition!.hide(!motionActive("surfaceTransitions"), () => {
+  modalTransition!.hide(!motionActive("surfaceTransitions"), async () => {
+    await popped;
+    if (mode === 'archive' && history.state?.directory) history.replaceState({}, '');
+    exitSaved();
     modal = null;
     modalClosing = false;
     $("#modal-root").replaceChildren();
@@ -1117,7 +1163,7 @@ function renderResults() {
     `<button class="result-row" data-result="${i}">${directoryView==='covers' ? (r.cover ? `<img loading="lazy" src="${escapeHtml(r.cover)}" alt="">` : `<span class="grid-placeholder">${escapeHtml(r.category)} / ${r.id}</span>`) : ''}<span class="result-name"><b>${r.id}</b><span>${highlight(r.title)}<small>${escapeHtml(r.en)}　${readStatus(r)}</small><em class="result-summary">${escapeHtml(r.abstract)}</em></span>${saved.has(r.uid) ? "<i>＋</i>" : ""}</span><span>${escapeHtml(r.department)}</span><span>${r.clearance === "RESTRICTED" ? "CATALOG ONLY" : "AUTHORIZED"} <i>↗</i></span></button>`;
   $("#search-results").innerHTML = sorted.length
     ? sorted.map(rowMarkup).join("")
-    : `<div class="empty-results"><span>∅</span><strong>${modal === "saved" && !searchQuery ? "尚无收藏档案" : "没有匹配的档案"}</strong><p>${modal === "saved" && !searchQuery ? "读取档案时，选择 SAVE ARCHIVE 将其保存在此处。" : "尝试其他名称、档案编号，或切换科室分类。"}</p><button data-action="reset-search">${modal === "saved" ? "查看全部档案 →" : "重置检索 →"}</button></div>`;
+    : `<div class="empty-results"><span>∅</span><strong>${modal === "saved" && !saved.size ? "尚无收藏档案" : "没有匹配的档案"}</strong><p>${modal === "saved" && !saved.size ? "读取档案时，选择 SAVE ARCHIVE 将其保存在此处。" : "尝试其他名称、档案编号，或切换科室分类。"}</p><button data-action="reset-search">${modal === "saved" && !saved.size ? "查看全部档案 →" : "重置检索 →"}</button></div>`;
   $("#result-count").textContent =
     `${String(results.length).padStart(2, "0")} RECORDS FOUND`;
   const sortButton = document.querySelector<HTMLElement>("[data-sort]");
@@ -1132,7 +1178,8 @@ function updateQualitySummary() {
   const summary = document.querySelector("#quality-summary");
   if (!summary) return;
   if (!scene) {
-    summary.textContent = "3D 已关闭 · 三维模型与渲染资源已释放";
+    summary.textContent = isWallpaper ? "3D 已关闭 · 三维模型与渲染资源已释放" :
+      threeState === "loading" ? "正在载入三维场景…" : "三维场景在进入阵列或查看模型时载入";
     return;
   }
   const canvas = scene.renderer.domElement;
@@ -1344,33 +1391,10 @@ document.addEventListener("click", (e) => {
   if (action === "column-prev") stepColumn(-1);
   if (action === "column-next") stepColumn(1);
   if (action === "open") openFile();
-  if (action === "model-viewer" && mode === "detail" && scene) {
-    const activeScene = scene;
-    // Safari does not always focus a button when it is tapped. Capture the
-    // actual opener so closing the modal reliably restores the right control.
-    el.focus({ preventScroll: true });
-    viewer ??= new ModelViewer(
-      $("#stage"),
-      () => {
-        releaseLayer("model");
-        audio.setScene(mode);
-        audio.play("page-close");
-      },
-      (sound) => audio.play(sound === "tick" ? "ui-tick" : sound),
-    );
-    pushLayer("model", () => viewer?.close());
-    audio.setScene("viewer");
-    viewer.setSuperPerformance(superPerformanceEnabled());
-    viewer.setQuality(effectiveRenderQuality());
-    viewer.setMotion(prefs.motion);
-    scene.finishDecryption();
-    viewer.open(
-      records[selected].id,
-      records[selected].title,
-      () => activeScene.createAssemblyModel(),
-      !motionActive("viewerNavigation"),
-    );
-    audio.play("page-open");
+  if (action === "model-viewer" && mode === "detail") {
+    if (el.hasAttribute('aria-busy')) cancelViewerRequest();
+    else void openModel(el);
+    return;
   }
   if (action === "continue") {
     const r = lastRead();
@@ -1386,6 +1410,7 @@ document.addEventListener("click", (e) => {
     searchQuery = "";
     filter = "全部档案";
     directoryScroll = directoryPanelScroll = 0;
+    savedState = {...savedState,searchQuery:"",filter:"全部档案",directoryScroll:0,directoryPanelScroll:0};
     storePreference("sakura-directory", null);
     notify("已清除上次检索");
   }
@@ -1410,6 +1435,14 @@ document.addEventListener("click", (e) => {
   if (action === "close-modal") closeModal();
   if (action === "bookmark") toggleSaved();
   if (action === "reset-search") {
+    if (modal === 'saved' && saved.size > 0) {
+      searchQuery = "";
+      filter = "全部档案";
+      directoryPanelScroll = directoryScroll = 0;
+      renderModal();
+      return;
+    }
+    exitSaved();
     modal = "search";
     searchQuery = "";
     filter = "全部档案";
@@ -1461,6 +1494,7 @@ document.addEventListener("keydown", (e) => {
   const typing = e.target instanceof HTMLInputElement;
   if (e.key === "Escape") {
     if (modal) closeModal();
+    else if ($('[data-action="model-viewer"]').hasAttribute("aria-busy")) cancelViewerRequest();
     else if (mode === "detail" || (mode === "boot" && ready)) {
       const sound = mode === "detail" ? "back" : "ui-tick";
       if (mode === 'detail') $('[data-action="back"]').click();
@@ -1662,7 +1696,8 @@ function frame(ms: number) {
     requestAnimationFrame(frame);
     return;
   }
-  if (document.hidden) {
+  if (document.hidden || (!isWallpaper && mode === 'detail' && ms > sceneActiveUntil &&
+      !viewer?.isOpen && !pendingDetailFocus && !pendingRestore && Math.floor(ms/1000) === lastTime)) {
     presentationFrameTime = ms;
     requestAnimationFrame(frame);
     return;
@@ -1683,7 +1718,10 @@ function frame(ms: number) {
     motionActive("pointerParallax"),
   );
   // The calibrated 2D opening fully covers the scene until array entry.
-  if (!viewer?.isOpen && (!cinema || cinema.time >= 21.9))
+  // The sheet covers the interactive model. Park the GPU once the opening
+  // settles, waking on a page, viewport or appearance change.
+  const liveScene = mode !== 'detail' || isWallpaper || ms < sceneActiveUntil;
+  if (liveScene && !viewer?.isOpen && (!cinema || cinema.time >= 21.9))
     scene?.update(time, cinema);
   viewer?.update(time);
   if (threeState === "closing" && scene?.presentationHidden) releaseThree();
@@ -1729,7 +1767,7 @@ function frame(ms: number) {
     String(mode === "boot" ? 0 : mode === "detail" ? presentation.visibility : (scene?.detailVisibility ?? 0)),
   );
   const currentScene = scene;
-  if (currentScene)
+  if (currentScene && liveScene)
     inspectionOverlay.render(
       currentScene.decryptionFrame,
       (x, y) => currentScene.projectCard(x, y),
@@ -1790,6 +1828,9 @@ function bindScene(scene: ArchiveScene, cell?: { lane: number; row: number }) {
   };
 }
 function syncThreeButton() {
+  // The wallpaper hides viewer controls while 3D is off. On the web the
+  // same button is how a visitor requests the deferred scene.
+  if (!isWallpaper) return;
   $("#stage").dataset.threeState = threeState;
   syncWallpaperBackground();
   const button = document.querySelector<HTMLButtonElement>(
@@ -1812,6 +1853,49 @@ function syncThreeButton() {
       : threeState === "closing"
         ? "取消关闭，恢复三维画面"
         : "卸载三维模型，保留 2D 界面";
+}
+async function openModel(el: HTMLElement) {
+  wakeScene();
+  const request = ++viewerRequest;
+  el.setAttribute('aria-busy','true');
+  el.textContent = "取消加载";
+  try {
+    const [{ ModelViewer }] = await Promise.all([import('./model-viewer'),ensureScene()]);
+    if (request !== viewerRequest || mode !== 'detail' || modal || !scene) return;
+    const activeScene = scene;
+    // Safari does not always focus a button when it is tapped. Capture the
+    // actual opener so closing the modal reliably restores the right control.
+    el.focus({ preventScroll: true });
+    viewer ??= new ModelViewer(
+      $("#stage"),
+      () => {
+        wakeScene();
+        releaseLayer("model");
+        audio.setScene(mode);
+        audio.play("page-close");
+      },
+      (sound) => audio.play(sound === "tick" ? "ui-tick" : sound),
+    );
+    pushLayer("model", () => viewer?.close());
+    audio.setScene("viewer");
+    viewer.setSuperPerformance(superPerformanceEnabled());
+    viewer.setQuality(effectiveRenderQuality());
+    viewer.setMotion(prefs.motion);
+    activeScene.finishDecryption();
+    viewer.open(
+      records[selected].id,
+      records[selected].title,
+      () => activeScene.createAssemblyModel(),
+      !motionActive("viewerNavigation"),
+    );
+    audio.play("page-open");
+
+  } catch (error) {
+    if (request === viewerRequest) notify("模型查看器暂不可用，请重试。");
+    console.error(error);
+  } finally {
+    if (request === viewerRequest) cancelViewerRequest();
+  }
 }
 function releaseThree() {
   if (!scene) return;
@@ -1849,15 +1933,23 @@ async function toggleThree() {
     if (!motionActive("surfaceTransitions")) releaseThree();
     return;
   }
+  await ensureScene();
+}
+function ensureScene() {
+  if (scene) return Promise.resolve();
+  return loadingScene ??= loadScene().finally(() => { loadingScene = undefined; });
+}
+async function loadScene() {
   threeState = "loading";
   syncThreeButton();
   let next: ArchiveScene | undefined;
   try {
+    const {ArchiveScene} = await import("./scene");
     next = new ArchiveScene($("#three-scene"));
     next.renderer.domElement.style.opacity = "0";
     next.setPresentationVisible(false, true);
     await next.load();
-    next.setMode(mode === "detail" ? "detail" : "archive");
+    next.setMode(mode === "boot" ? "hidden" : mode);
     bindScene(next, resumeSelection === selected ? resumeCell : undefined);
     next.revealImmediately();
     scene = next;
@@ -1874,18 +1966,29 @@ async function toggleThree() {
     scene = undefined;
     threeState = "off";
     syncThreeButton();
-    notify("三维模型载入失败，请点击 3D 关闭重试。");
+    notify(isWallpaper ? "三维模型载入失败，请点击 3D 关闭重试。" : "三维模型暂不可用，仍可通过目录浏览。");
     console.error(error);
   }
 }
 
 async function start() {
   try {
+    // Shared links can read, search, play and browse without WebGL.
+    if (!isWallpaper && (location.pathname !== '/' || reviewParams.has('track'))) {
+      threeState = 'off';
+      syncThreeButton();
+      savePrefs();
+      ready = true;
+      completeStartup(false);
+      if (mode !== 'detail') void ensureScene();
+      return;
+    }
     if (isWallpaper) await window.rhineWallpaperPropertiesReady;
     if (
       !isWallpaper ||
       wallpaperHost()?.properties.load3donstartup?.value !== false
     ) {
+      const {ArchiveScene} = await import("./scene");
       scene = new ArchiveScene($("#three-scene"));
       scene.setTheme(prefs.colorTheme === "dark", true);
       scene.setArchiveCoverage(

@@ -129,6 +129,10 @@ export function initBlog(api: Bridge) {
     const url = new URL(target.href, location.href);
     const page = pageAt(url.pathname);
     if (url.origin !== location.origin || url.searchParams.has('reader') || !page) return;
+    if (page.recordId && target.closest('#modal-root')) {
+      const index = records.findIndex(record=>record.id===page.recordId);
+      if (index>=0) { event.preventDefault(); api.open(index); return; }
+    }
     if (!page.recordId) {
       if (page.route === '/') return;
       event.preventDefault();
