@@ -1,5 +1,6 @@
 import {pushLayer, releaseLayer} from './layers';
 import { heading, installReading, readStatus, flushReading, resumeEnabled, clearReading, storePreference, preference, lastRead } from './reading';
+import { installReadingHud, readingHudOpen } from './reading-hud';
 import './experience.css';
 import { DetailPresentation } from './detail-presentation';
 import { CHECKPOINT_KEY, parseCheckpoint } from './session-checkpoint';
@@ -110,13 +111,13 @@ $("#stage").innerHTML = `
   <svg id="inspection-marks" viewBox="0 0 1920 1080" aria-hidden="true"><path id="inspection-lines"/><g id="inspection-corners"></g><circle id="inspection-point" r="1.8"/></svg>
   <div id="inspection-text" aria-hidden="true">CONFIDENTIALITY:<strong>GENERAL BUSINESS USE</strong></div>
   <section id="archive-ui" class="archive-ui" aria-label="档案选择">
-    <div class="archive-callout"><div class="eyebrow"><span id="archive-eyebrow">PERSONAL ARCHIVE</span><span class="eyebrow-sep">／</span><span id="archive-category">个人档案</span></div><button class="file-title" data-action="open"><span id="file-prefix" class="file-prefix"></span><span id="selected-id">X-<span id="selected-code">001</span></span><span class="file-open">↗</span></button><div class="callout-rule"><i></i></div><div class="file-summary"><span id="selected-title">关于 Sakura</span><span id="selected-clearance">PUBLIC ARCHIVE</span></div><button class="read-file" data-action="open">打开档案 <span>→</span></button></div>
+    <div class="archive-callout"><div class="eyebrow"><span id="archive-eyebrow">PERSONAL ARCHIVE</span><span class="eyebrow-sep">／</span><span id="archive-category">个人档案</span></div><button class="file-title" data-action="open"><span id="file-prefix" class="file-prefix"></span><span id="selected-id">X-<span id="selected-code">001</span></span><span class="file-open">↗</span></button><div class="callout-rule"><i></i></div><div class="file-summary"><span id="selected-title">关于 Sakura</span><span id="selected-clearance">PUBLIC ARCHIVE</span></div><p id="selected-abstract" class="file-abstract">${escapeHtml(records[0]?.abstract ?? "")}</p><button class="read-file" data-action="open">打开档案 <span>→</span></button></div>
     <div id="hover-label" class="hover-label" hidden>X-<span id="hover-code">001</span> / <span id="hover-title"></span></div>
     <div class="archive-counter"><span class="tiny-label">ARCHIVE / SELECT</span><div><span id="selected-number">01</span><i>/</i><span class="count-total">12</span></div><button class="archive-directory" data-action="directory">内容目录 <span>${records.length}</span> ↗</button></div>
     <div class="archive-navigation"><button data-action="prev" aria-label="上一个档案">↑</button><div id="file-ticks" class="file-ticks"></div><button data-action="next" aria-label="下一个档案">↓</button></div>
     <div class="column-navigation"><button data-action="column-prev" aria-label="上一列">←</button><div><span id="column-number">COLUMN <span id="column-index">03</span> / <span id="column-total">05</span></span><strong id="column-name">机构档案</strong></div><button data-action="column-next" aria-label="下一列">→</button></div>
     <button class="clear-array" data-action="clear-array" hidden></button>
-    <div class="archive-hint"><kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取</div>
+    <div class="archive-hint"><kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取 <span>／</span> <kbd>R</kbd> 随机</div>
   </section>
   <section id="detail-ui" class="detail-ui" aria-label="档案内容" hidden>
     <nav class="sheet-tools" aria-label="档案操作">
@@ -758,6 +759,7 @@ function updateSelection(navigation?: ArchiveNavigation) {
     text: r.title,
     animated: motionActive("rollingText") && mode === "archive",
   });
+  $("#selected-abstract").textContent = r.abstract || "";
   clearanceTitle.update({
     text: [saved.has(r.uid) ? "★" : "",readStatus(r),r.date || r.clearance].filter(Boolean).join(" · "),
     animated: motionActive("rollingText") && mode === "archive",
@@ -941,6 +943,7 @@ function renderDetail() {
   );
   setTab(activeTab, false);
   unfoldCover(true);
+  readingHudOpen(r);
 
 }
 function overview() {
@@ -1107,7 +1110,7 @@ function renderModal() {
   modalTransition?.dispose();
   const latestPost = records.filter((record) => record.kind === "post").at(-1);
   $("#modal-root").innerHTML =
-    `<div class="modal-backdrop"><section class="terminal-modal ${modal === "settings" ? "settings-modal" : ""}" role="dialog" aria-modal="true" aria-label="${modal === "settings" ? "系统设置" : modal === "saved" ? "收藏档案" : "内容目录与档案检索"}"><div class="modal-top"><span>RHINE LAB / ${modal === "settings" ? "SYSTEM PREFERENCES" : "ARCHIVE DIRECTORY"}</span><button data-action="close-modal" aria-label="关闭窗口">CLOSE <span>×</span></button></div>${modal === "settings" ? settingsMarkup() : `<h2>${modal === "saved" ? "SAVED ARCHIVES" : "ARCHIVE INDEX"}<small>${modal === "saved" ? "收藏档案" : "内容目录与检索"}</small></h2>${modal === "search" ? `<div class="directory-meta"><span>${records.length} RECORDS / ${categories.length-1} COLLECTIONS</span>${lastRead() && resumeEnabled() ? `<button data-action="continue">继续阅读 · ${escapeHtml(lastRead().title)}</button>` : '<span>按栏目浏览，或直接检索标题、标签与正文</span>'}${latestPost ? `<a class="latest-entry" href="${escapeHtml(latestPost.route)}">LATEST ENTRY · ${latestPost.id} ↗</a>` : ""}<a class="latest-entry" href="/resources/?reader=1">资源目录 ↗</a></div>` : ""}<div class="search-field"><span>⌕</span><input id="archive-search" type="search" autocomplete="off" placeholder="搜索标题、标签或正文" aria-label="检索档案"/><span class="key">ESC</span></div><div class="category-filters">${categories.map((c, i) => `<button data-filter="${escapeHtml(c)}" class="${c === filter ? "active" : ""}">${escapeHtml(c)}<small>${String(recordCount(c)).padStart(2, "0")}</small></button>`).join("")}<button class="sort-toggle" data-sort aria-label="切换档案排序">SORT ${sortOrder === "asc" ? `001→${String(records.length).padStart(3, "0")} ↑` : `${String(records.length).padStart(3, "0")}→001 ↓`}</button></div><div class="view-switch">${mode==='archive'?'<button data-action="apply-array">在阵列中查看</button>':''}<button data-view-mode="list">列表</button><button data-view-mode="covers">封面</button></div><div class="result-header"><span>FILE / 档案</span><span>DEPARTMENT / 科室</span><span>ACCESS</span></div><div id="search-results" class="search-results"></div><div class="modal-bottom"><span id="result-count"></span><span>INTERNAL DATABASE <i>●</i> CONNECTED</span></div>`}</section></div>`;
+    `<div class="modal-backdrop"><section class="terminal-modal ${modal === "settings" ? "settings-modal" : ""}" role="dialog" aria-modal="true" aria-label="${modal === "settings" ? "系统设置" : modal === "saved" ? "收藏档案" : "内容目录与档案检索"}"><div class="modal-top"><span>RHINE LAB / ${modal === "settings" ? "SYSTEM PREFERENCES" : "ARCHIVE DIRECTORY"}</span><button data-action="close-modal" aria-label="关闭窗口">CLOSE <span>×</span></button></div>${modal === "settings" ? settingsMarkup() : `<h2>${modal === "saved" ? "SAVED ARCHIVES" : "ARCHIVE INDEX"}<small>${modal === "saved" ? "收藏档案" : "内容目录与检索"}</small></h2>${modal === "search" ? `<div class="directory-meta"><span>${records.length} RECORDS / ${categories.length-1} COLLECTIONS</span>${lastRead() && resumeEnabled() ? `<button data-action="continue">继续阅读 · ${escapeHtml(lastRead().title)}</button>` : '<span>按栏目浏览，或直接检索标题、标签与正文</span>'}<button type="button" class="random-entry" data-action="random-file">随机调阅 ↻</button>${latestPost ? `<a class="latest-entry" href="${escapeHtml(latestPost.route)}">LATEST ENTRY · ${latestPost.id} ↗</a>` : ""}<a class="latest-entry" href="/resources/?reader=1">资源目录 ↗</a></div>` : ""}<div class="search-field"><span>⌕</span><input id="archive-search" type="search" autocomplete="off" placeholder="搜索标题、标签或正文" aria-label="检索档案"/><span class="key">ESC</span></div><div class="category-filters">${categories.map((c, i) => `<button data-filter="${escapeHtml(c)}" class="${c === filter ? "active" : ""}">${escapeHtml(c)}<small>${String(recordCount(c)).padStart(2, "0")}</small></button>`).join("")}<button class="sort-toggle" data-sort aria-label="切换档案排序">SORT ${sortOrder === "asc" ? `001→${String(records.length).padStart(3, "0")} ↑` : `${String(records.length).padStart(3, "0")}→001 ↓`}</button></div><div class="view-switch">${mode==='archive'?'<button data-action="apply-array">在阵列中查看</button>':''}<button data-view-mode="list">列表</button><button data-view-mode="covers">封面</button></div><div class="result-header"><span>FILE / 档案</span><span>DEPARTMENT / 科室</span><span>ACCESS</span></div><div id="search-results" class="search-results"></div><div class="modal-bottom"><span id="result-count"></span><span>INTERNAL DATABASE <i>●</i> CONNECTED</span></div>`}</section></div>`;
   const backdrop = $(".modal-backdrop");
   backdrop.hidden = true;
   modalTransition = new SurfaceTransition(backdrop, $(".terminal-modal"));
@@ -1400,6 +1403,11 @@ document.addEventListener("click", (e) => {
     const r = lastRead();
     if (r) closeModal(() => navigateRecord(records.indexOf(r)));
   }
+  if (action === "random-file") {
+    const pick = pickRandomRecord();
+    closeModal(() => navigateRecord(pick));
+    return;
+  }
   if (action === "prev-file") stepFileInDetail(-1);
   if (action === "next-file") stepFileInDetail(1);
   if (action === "directory" || action === "library") {
@@ -1547,6 +1555,13 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     if (mode === "boot") setMode("archive");
     openModal("search");
+  }
+  if ((e.key === "r" || e.key === "R") && !e.ctrlKey && !e.metaKey && !e.altKey && mode === "archive") {
+    e.preventDefault();
+    const pick = pickRandomRecord();
+    select(pick, { axis: "lane", direction: pick >= selected ? 1 : -1 });
+    notify(`随机定位 · ${records[pick].id} ${records[pick].title}`);
+    return;
   }
   if (mode === "detail") {
     if (
@@ -2254,8 +2269,22 @@ if (isWallpaper) {
       });
   });
 }
+function pickRandomRecord() {
+  const poolIndices = beforeFilter ? archiveColumns.flatMap((_, lane) => columnFiles(lane)) : records.map((_, i) => i);
+  const eligible = poolIndices.filter(i => i !== selected);
+  const rich = eligible.filter(i => ["post", "music", "gallery"].includes(records[i].kind));
+  const unread = rich.filter(i => { const s = readStatus(records[i]); return !s || s === "NEW" || s === "UPDATED"; });
+  const pool = unread.length ? unread : rich.length ? rich : eligible;
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : selected;
+}
 let skipDirectory = false;
 installReading($("#detail-content"), stepFileInDetail);
+installReadingHud({
+  stage: $("#stage"),
+  host: $("#detail-ui"),
+  root: $("#detail-content"),
+  reduced: () => !motionActive("surfaceTransitions"),
+});
 initBlog({
   open: index => { closeModal(() => navigateRecord(index)); },
   overview: () => closeModal(() => {
@@ -2271,7 +2300,7 @@ initBlog({
 void start();
 enableGamepad();
 const ARCHIVE_HINT: Record<"keyboard" | "gamepad", string> = {
-  keyboard: `<kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取`,
+  keyboard: `<kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取 <span>／</span> <kbd>R</kbd> 随机`,
   gamepad: `<kbd>LS</kbd> <kbd>DP</kbd> 切换列 / 前后档案 <span>／</span> <kbd>A</kbd> 读取`,
 };
 onInputDevice((device) => {

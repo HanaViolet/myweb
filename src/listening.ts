@@ -41,6 +41,18 @@ function colorFrom(image:HTMLImageElement, root:HTMLElement) {
   }
 }
 
+function syncTrackRows() {
+  const currentId = active >= 0 && audio && !audio.paused ? tracks[active]?.id : '';
+  document.querySelectorAll<HTMLElement>('.blog-tracks section').forEach(sec => {
+    const btn = sec.querySelector<HTMLButtonElement>('[data-blog-play]');
+    if (!btn) return;
+    const on = Boolean(currentId && btn.dataset.blogPlay === currentId);
+    if (on) sec.dataset.trackPlaying = 'true';
+    else delete sec.dataset.trackPlaying;
+    btn.textContent = on ? '正在播放 ♪' : '播放 ↗';
+  });
+}
+
 export function mountShelf(root:HTMLElement, trackId?:string) {
   if (!albums.length) return;
   const room = document.createElement('section');
@@ -94,7 +106,41 @@ export function mountShelf(root:HTMLElement, trackId?:string) {
     }
   },{passive:false});
   const list = root.querySelector<HTMLElement>('.blog-tracks');
-  if (list) list.id = 'track-notes';
+  if (list) {
+    list.id = 'track-notes';
+    list.querySelectorAll<HTMLElement>('section').forEach((sec, idx) => {
+      if (sec.classList.contains('track-row')) return;
+      const btn = sec.querySelector<HTMLButtonElement>('[data-blog-play]');
+      const item = btn ? tracks.find(x => x.id === btn.dataset.blogPlay) : undefined;
+      if (!item || !btn) return;
+      sec.classList.add('track-row');
+      const small = sec.querySelector('small');
+      if (small) small.textContent = `${String(idx + 1).padStart(2, '0')} · ${small.textContent}`;
+      const copyBox = document.createElement('div');
+      copyBox.className = 'track-copy';
+      for (const sel of ['small', 'h3', 'p']) {
+        const node = sec.querySelector(sel);
+        if (node) copyBox.append(node);
+      }
+      const actions = document.createElement('div');
+      actions.className = 'track-actions';
+      const link = sec.querySelector('a');
+      actions.append(btn);
+      if (link) actions.append(link);
+      sec.replaceChildren();
+      const cover = art(item);
+      if (cover) {
+        const sleeve = document.createElement('span');
+        sleeve.className = 'track-sleeve';
+        sleeve.setAttribute('aria-hidden', 'true');
+        sleeve.innerHTML = `<img src="${e(cover)}" alt="" loading="lazy"><i class="track-eq"></i>`;
+        sleeve.onclick = () => btn.click();
+        sec.append(sleeve);
+      }
+      sec.append(copyBox, actions);
+    });
+    syncTrackRows();
+  }
   display(Math.max(0,albums.findIndex(t=>t.id===(trackId || tracks[active]?.id))));
 }
 
@@ -153,6 +199,7 @@ function update() {
     const button = currentRoom.querySelector<HTMLButtonElement>('[data-listen]')!;
     button.textContent = button.dataset.listen === t.id && !audio.paused ? '正在播放 ↗' : '▶ 播放';
   }
+  syncTrackRows();
   if (shown !== active) {
     shown = active;
     q('[data-player-title]').textContent = t.title;

@@ -25,6 +25,46 @@ function loadBody(url: string) {
   }).catch(error => { bodies.delete(url); throw error; }));
   return bodies.get(url)!;
 }
+function enhanceProse(root: HTMLElement, record: ArchiveRecord) {
+  root.querySelectorAll<HTMLPreElement>('pre').forEach(pre => {
+    if (pre.parentElement?.classList.contains('code-frame')) return;
+    const code = pre.querySelector('code');
+    const text = (code?.textContent ?? pre.textContent ?? '').replace(/\n$/, '');
+    if (!text.trim()) return;
+    const lang = code?.className.match(/language-([\w+-]+)/)?.[1]?.toUpperCase() || 'CODE';
+    const wrap = document.createElement('div');
+    wrap.className = 'code-frame';
+    const head = document.createElement('div');
+    head.className = 'code-head';
+    const label = document.createElement('span');
+    label.textContent = lang;
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'code-copy';
+    copy.dataset.blogCopy = text;
+    copy.textContent = '复制';
+    head.append(label, copy);
+    pre.before(wrap);
+    wrap.append(head, pre);
+  });
+  if (record.kind === 'post') {
+    let fig = 0;
+    root.querySelectorAll<HTMLImageElement>('p > img').forEach(img => {
+      const parent = img.parentElement;
+      if (!parent || parent.querySelector('.prose-caption')) return;
+      fig += 1;
+      parent.classList.add('prose-figure');
+      const note = (img.title || img.alt || '').trim();
+      if (note) {
+        const cap = document.createElement('span');
+        cap.className = 'prose-caption';
+        cap.textContent = `FIG. ${String(fig).padStart(2, '0')} · ${note}`;
+        img.after(cap);
+      }
+    });
+  }
+}
+
 export function blogBody(record: ArchiveRecord) {
   current = record;
   const alias = pageAt(activeRoute);
@@ -35,11 +75,13 @@ export function blogBody(record: ArchiveRecord) {
     document.querySelectorAll<HTMLElement>('[data-content-url]').forEach(root => {
       if (root.dataset.contentUrl !== url) return;
       root.innerHTML = html;
+      enhanceProse(root, record);
       if (record.route === '/listening/' || record.trackId) mountShelf(root,record.trackId);
       if (record.route === '/about/') mountProfile(root);
       if (record.kind === 'gallery') mountGallery(root,record);
       restoreReading(root, record);
       root.removeAttribute('aria-busy');
+      root.closest('#detail-content')?.dispatchEvent(new CustomEvent('sakura:content'));
     });
   }).catch(() => {
     document.querySelectorAll<HTMLElement>('[data-content-url]').forEach(root => {
@@ -115,7 +157,11 @@ export function initBlog(api: Bridge) {
       return;
     }
     if (target.dataset.blogCopy || target.hasAttribute('data-blog-share')) {
-      try { await navigator.clipboard.writeText(target.dataset.blogCopy || content.config.url + (current?.route || '/')); api.notify('已复制'); }
+      try {
+        await navigator.clipboard.writeText(target.dataset.blogCopy || content.config.url + (current?.route || '/'));
+        if (target.classList.contains('code-copy')) { target.textContent = '已复制 ✓'; setTimeout(() => { target.textContent = '复制'; }, 1600); }
+        api.notify('已复制');
+      }
       catch { api.notify('复制失败，请手动复制地址或提取码。'); }
     }
     if (target.hasAttribute('data-blog-comments') && current?.comments) {

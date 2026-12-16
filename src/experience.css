@@ -32,7 +32,7 @@
 .sheet-meta { font-size:.8em; letter-spacing:.06em; opacity:.74; margin-bottom:1.4em }
 .sheet-cover { overflow:hidden; position:relative;  }
 #stage .sheet-cover img { display:block; width:100%; height:clamp(130px,calc(23vh / var(--stage-scale)),calc(250 * var(--unit))); object-fit:cover }
-#stage #detail-content .detail-tabs { position:sticky; top:calc(-18 * var(--unit)); background:var(--theme-paper); gap:2em; z-index:4; }
+#stage #detail-content .detail-tabs { position:sticky; top:calc(-18 * var(--unit)); background:var(--theme-paper); gap:2em; z-index:4; box-shadow:0 10px 18px -12px rgba(0,0,0,.18); }
 #stage #detail-content .detail-tabs:after { content:''; position:absolute; inset:auto 0 -1px; height:2px; background:var(--theme-accent); transform:scaleX(var(--read)); transform-origin:left; pointer-events:none }
 #stage #detail-content .detail-tabs button { font-size:.72em; padding:0; min-height:calc(44 * var(--unit)); color:var(--theme-muted) }
 #stage #detail-content .detail-tabs span { font-size:1.24em }
@@ -177,3 +177,14 @@
 /* Hidden offstage items must not turn the stage into a scroll container on
    focus changes. Reading and dialog panes own their own scrolling. */
 #viewport #stage, body #viewport { overflow:clip }
+
+/* Desktop 3D callout abstract preview & directory random-discovery action */
+.file-abstract { display: none; margin: 12px 0 0 58px; width: min(620px, calc(100% - 117px)); font-size: 14px; line-height: 1.65; color: var(--theme-muted, #666257); opacity: 0; transform: translateY(6px); transition: opacity 0.6s 0.45s, transform 0.6s 0.45s; }
+#stage[data-layout="desktop"] .file-abstract:not(:empty) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#stage[data-layout="desktop"][data-mode="archive"] .file-abstract { opacity: 1; transform: translateY(0); }
+#stage[data-layout="desktop"] .file-abstract:not(:empty) + .read-file { margin-top: 28px; }
+#stage.reduce-motion .file-abstract { transition: none; }
+#stage .directory-meta :is(.latest-entry, .random-entry) { flex-basis: auto; width: max-content; }
+#stage[data-layout="portrait"] .directory-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.directory-meta .random-entry { padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--theme-line, #c5b9a5); background: none; color: var(--theme-accent); font: inherit; letter-spacing: 0.08em; cursor: pointer; transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.directory-meta .random-entry:hover, .directory-meta .random-entry:focus-visible { border-bottom-color: var(--theme-accent); }
