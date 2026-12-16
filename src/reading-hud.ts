@@ -146,7 +146,7 @@ function update() {
   const topBtn = index.querySelector<HTMLElement>('.hud-top');
   if (topBtn) topBtn.hidden = o.root.scrollTop < 160;
   const tall = o.root.scrollHeight > o.root.clientHeight * 1.45;
-  orb.hidden = !(portrait() && tall && (o.root.scrollTop > 140 || headings.length >= 2));
+  orb.hidden = !(portrait() && tall && o.root.scrollTop > 140);
 }
 const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
 

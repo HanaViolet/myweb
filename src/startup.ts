@@ -66,11 +66,15 @@ export class StartupGate {
     try {
       const unlocked = await Promise.race([
         this.options.unlock(),
-        new Promise<boolean>(resolve => { timer = setTimeout(() => resolve(false), 20000); }),
+        new Promise<boolean>(resolve => { timer = setTimeout(() => resolve(false), 5000); }),
       ]);
       if (request !== this.request) return;
       if (unlocked && !document.hidden) this.finish(false);
-      else {
+      else if (!document.hidden) {
+        // Mobile Safari / iOS cannot decode .ogg WebAudio stems; fall back to silent entry instead of blocking the homepage.
+        this.options.cancel();
+        this.finish(true);
+      } else {
         this.options.cancel();
         this.state = "error";
         this.options.root.dataset.entry = "error";
@@ -81,11 +85,7 @@ export class StartupGate {
     } catch {
       if (request !== this.request) return;
       this.options.cancel();
-      this.state = "error";
-      this.options.root.dataset.entry = "error";
-      this.button.removeAttribute("aria-disabled");
-      this.button.textContent = "重试声音并进入 →";
-      this.status.textContent = "声音暂未就绪，请重试或无声进入";
+      this.finish(true);
     } finally { clearTimeout(timer); }
   }
   private finish(silent: boolean) {

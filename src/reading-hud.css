@@ -418,10 +418,6 @@
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#stage[data-layout="portrait"][data-mode="detail"] #detail-ui :is(.sheet-tools, #detail-content) {
-  transition: top 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 #stage[data-layout="portrait"][data-mode="detail"][data-immersive="true"] :is(.brand, .system-nav) {
   opacity: 0;
   transform: translateY(-14px);

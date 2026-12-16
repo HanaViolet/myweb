@@ -94,7 +94,7 @@ $("#stage").innerHTML = `
   <div id="three-scene" class="three-scene"></div>
   <div class="scene-atmosphere archive-atmosphere"></div>
   <div id="boot-background" class="boot-background"><svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="3"><path d="M-210 705C-45 705 182 704 247 567C337 377 99 306 4 435S27 680 169 631C309 584 227 314 279 111S568-113 568-113"/><path d="M1560-80C1374 114 1671 168 1601 323S1371 367 1431 480S1692 666 1559 787S1329 886 1498 1130"/><circle cx="1450" cy="648" r="346"/><circle cx="1450" cy="648" r="348"/></g></svg></div>
-  <header class="brand">${brandHeading}<button data-action="home" aria-label="回到首页"></button></header>
+  <header class="brand">${brandHeading}</header>
   <nav class="system-nav" aria-label="系统导航">
     <button data-action="search" aria-label="打开内容目录与检索" title="内容目录 / 检索（/）"><span class="nav-glyph">⌕</span><span class="nav-label">ARCHIVE INDEX</span><span class="nav-cn">内容目录</span><span class="nav-count">${records.length}</span><span class="key">/</span></button>
     <button data-action="saved" aria-label="查看收藏档案" title="收藏档案">＋ 收藏 <span id="saved-count">00</span></button>
@@ -146,6 +146,11 @@ $("#boot-background").insertAdjacentHTML(
   '<div class="boot-white"></div>',
 );
 const bootSequence = new BootSequence($("#stage"));
+// Append the home trigger after BootSequence captures the 3 brandHeading lines.
+$(".brand").insertAdjacentHTML(
+  "beforeend",
+  '<button data-action="home" aria-label="回到首页"></button>',
+);
 $("#viewport").insertAdjacentHTML(
   "beforeend",
   '<button class="mobile-entry" data-action="skip">进入档案 <span>→</span></button>',
@@ -1707,14 +1712,11 @@ let lastTime = 0,
   frameStart = performance.now(),
   fps = 0;
 function frame(ms: number) {
-  if (!wallpaperFrame(ms)) {
-    requestAnimationFrame(frame);
-    return;
-  }
+  requestAnimationFrame(frame);
+  if (!wallpaperFrame(ms)) return;
   if (document.hidden || (!isWallpaper && mode === 'detail' && ms > sceneActiveUntil &&
       !viewer?.isOpen && !pendingDetailFocus && !pendingRestore && Math.floor(ms/1000) === lastTime)) {
     presentationFrameTime = ms;
-    requestAnimationFrame(frame);
     return;
   }
   workbench?.tick();
@@ -1803,7 +1805,6 @@ function frame(ms: number) {
       scene?.getStats() ?? { loaded: false, drawCalls: 0, triangles: 0 },
     );
   }
-  requestAnimationFrame(frame);
 }
 function bindScene(scene: ArchiveScene, cell?: { lane: number; row: number }) {
   scene.select(selected, cell ? { cell } : undefined);
