@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-16T23:02:15.404Z",
+  "updatedAt": "2026-12-17T20:33:11.287Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,7 +15,7 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 235,
+    "weeklyMinutes": 272,
     "allTimeMinutes": 133577,
     "available": true,
     "source": "netease-listen-data",
@@ -67,6 +67,28 @@
     },
     {
       "rank": 3,
+      "songId": 1856210816,
+      "title": "少年時代 (あの夏のルカver.)",
+      "alias": "少年时代（那个夏天的Luca ver.）",
+      "artist": "suis",
+      "album": "少年時代 (あの夏のルカver.)",
+      "durationMs": 194213,
+      "playCount": 0,
+      "score": 50
+    },
+    {
+      "rank": 4,
+      "songId": 1361336636,
+      "title": "Come Back To Me",
+      "alias": "",
+      "artist": "宇多田ヒカル",
+      "album": "This Is The One",
+      "durationMs": 237946,
+      "playCount": 0,
+      "score": 50
+    },
+    {
+      "rank": 5,
       "songId": 1357953769,
       "title": "五月は花緑青の窓辺から",
       "alias": "五月 窗边的花绿青",
@@ -77,7 +99,7 @@
       "score": 50
     },
     {
-      "rank": 4,
+      "rank": 6,
       "songId": 643034,
       "title": "風になる",
       "alias": "幻化成风",
@@ -88,7 +110,18 @@
       "score": 33
     },
     {
-      "rank": 5,
+      "rank": 7,
+      "songId": 518686034,
+      "title": "戒烟",
+      "alias": "",
+      "artist": "李荣浩",
+      "album": "戒烟",
+      "durationMs": 293875,
+      "playCount": 0,
+      "score": 33
+    },
+    {
+      "rank": 8,
       "songId": 2652412440,
       "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
       "alias": "",
@@ -99,7 +132,18 @@
       "score": 33
     },
     {
-      "rank": 6,
+      "rank": 9,
+      "songId": 2123807718,
+      "title": "Color Your Night",
+      "alias": "染上夜色",
+      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
+      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
+      "durationMs": 227240,
+      "playCount": 0,
+      "score": 33
+    },
+    {
+      "rank": 10,
       "songId": 2090567800,
       "title": "月光浴",
       "alias": "剧场版动画《大雪海的凯纳 星球的信者》主题曲",
@@ -110,7 +154,7 @@
       "score": 33
     },
     {
-      "rank": 7,
+      "rank": 11,
       "songId": 1974104377,
       "title": "Overdose",
       "alias": "",
@@ -121,18 +165,29 @@
       "score": 33
     },
     {
-      "rank": 8,
-      "songId": 1856210816,
-      "title": "少年時代 (あの夏のルカver.)",
-      "alias": "少年时代（那个夏天的Luca ver.）",
-      "artist": "suis",
-      "album": "少年時代 (あの夏のルカver.)",
-      "durationMs": 194213,
+      "rank": 12,
+      "songId": 1824020871,
+      "title": "One Last Kiss",
+      "alias": "动画电影《新世纪福音战士新剧场版：终》主题曲",
+      "artist": "宇多田ヒカル",
+      "album": "One Last Kiss",
+      "durationMs": 252026,
       "playCount": 0,
       "score": 33
     },
     {
-      "rank": 9,
+      "rank": 13,
+      "songId": 1418131597,
+      "title": "风恋歌",
+      "alias": "“吹梦到西洲”日文特别限定曲",
+      "artist": "恋恋故人难 / 芝麻Mochi",
+      "album": "风恋歌",
+      "durationMs": 327945,
+      "playCount": 0,
+      "score": 33
+    },
+    {
+      "rank": 14,
       "songId": 1382838382,
       "title": "飛行艇",
       "alias": "ANA「ひとには翼がある」篇CMソング",
@@ -143,18 +198,7 @@
       "score": 33
     },
     {
-      "rank": 10,
-      "songId": 1361336636,
-      "title": "Come Back To Me",
-      "alias": "",
-      "artist": "宇多田ヒカル",
-      "album": "This Is The One",
-      "durationMs": 237946,
-      "playCount": 0,
-      "score": 33
-    },
-    {
-      "rank": 11,
+      "rank": 15,
       "songId": 812400,
       "title": "PLANET",
       "alias": "",
@@ -165,7 +209,7 @@
       "score": 16
     },
     {
-      "rank": 12,
+      "rank": 16,
       "songId": 760058,
       "title": "Bloom of Youth",
       "alias": "风华正茂",
@@ -176,7 +220,7 @@
       "score": 16
     },
     {
-      "rank": 13,
+      "rank": 17,
       "songId": 756701,
       "title": "愛してる",
       "alias": "我爱你",
@@ -187,7 +231,7 @@
       "score": 16
     },
     {
-      "rank": 14,
+      "rank": 18,
       "songId": 746178,
       "title": "僕にできること",
       "alias": "我能做的事",
@@ -198,7 +242,7 @@
       "score": 16
     },
     {
-      "rank": 15,
+      "rank": 19,
       "songId": 719079,
       "title": "HANABI",
       "alias": "TV动画《死神》ED7 / TVアニメ「BLEACH」ED7テーマ",
@@ -209,57 +253,13 @@
       "score": 16
     },
     {
-      "rank": 16,
+      "rank": 20,
       "songId": 643082,
       "title": "君がいればいい",
       "alias": "只要有你在",
       "artist": "つじあやの",
       "album": "桜の木の下で",
       "durationMs": 205233,
-      "playCount": 0,
-      "score": 16
-    },
-    {
-      "rank": 17,
-      "songId": 642723,
-      "title": "17",
-      "alias": "",
-      "artist": "椎名林檎",
-      "album": "罪と罰",
-      "durationMs": 272625,
-      "playCount": 0,
-      "score": 16
-    },
-    {
-      "rank": 18,
-      "songId": 571340719,
-      "title": "グルグル",
-      "alias": "翻滚",
-      "artist": "藤原さくら",
-      "album": "green",
-      "durationMs": 245200,
-      "playCount": 0,
-      "score": 16
-    },
-    {
-      "rank": 19,
-      "songId": 561877,
-      "title": "Lie Lie Lie",
-      "alias": "",
-      "artist": "BONNIE PINK",
-      "album": "Bonnie's Kitchen #1",
-      "durationMs": 239866,
-      "playCount": 0,
-      "score": 16
-    },
-    {
-      "rank": 20,
-      "songId": 557581318,
-      "title": "夏、バス停、君を待つ",
-      "alias": "夏日、巴士站、静待你的身影",
-      "artist": "ヨルシカ",
-      "album": "負け犬にアンコールはいらない",
-      "durationMs": 116053,
       "playCount": 0,
       "score": 16
     }
