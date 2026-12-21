@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-17T20:33:11.287Z",
+  "updatedAt": "2026-12-21T23:00:07.143Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,8 +15,8 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 272,
-    "allTimeMinutes": 133577,
+    "weeklyMinutes": 81,
+    "allTimeMinutes": 133787,
     "available": true,
     "source": "netease-listen-data",
     "endpoints": {
@@ -31,7 +31,7 @@
       "allTime": {
         "path": "totalDuration",
         "unit": "seconds",
-        "rawValue": 8014655
+        "rawValue": 8027247
       }
     },
     "validation": {
@@ -63,7 +63,7 @@
       "album": "雲を抜け風下へ私だけ",
       "durationMs": 238398,
       "playCount": 0,
-      "score": 100
+      "score": 80
     },
     {
       "rank": 3,
@@ -74,18 +74,18 @@
       "album": "少年時代 (あの夏のルカver.)",
       "durationMs": 194213,
       "playCount": 0,
-      "score": 50
+      "score": 60
     },
     {
       "rank": 4,
-      "songId": 1361336636,
-      "title": "Come Back To Me",
-      "alias": "",
+      "songId": 1824020871,
+      "title": "One Last Kiss",
+      "alias": "动画电影《新世纪福音战士新剧场版：终》主题曲",
       "artist": "宇多田ヒカル",
-      "album": "This Is The One",
-      "durationMs": 237946,
+      "album": "One Last Kiss",
+      "durationMs": 252026,
       "playCount": 0,
-      "score": 50
+      "score": 60
     },
     {
       "rank": 5,
@@ -96,21 +96,10 @@
       "album": "だから僕は音楽を辞めた",
       "durationMs": 185132,
       "playCount": 0,
-      "score": 50
+      "score": 60
     },
     {
       "rank": 6,
-      "songId": 643034,
-      "title": "風になる",
-      "alias": "幻化成风",
-      "artist": "つじあやの",
-      "album": "恋恋風歌",
-      "durationMs": 276600,
-      "playCount": 0,
-      "score": 33
-    },
-    {
-      "rank": 7,
       "songId": 518686034,
       "title": "戒烟",
       "alias": "",
@@ -118,21 +107,10 @@
       "album": "戒烟",
       "durationMs": 293875,
       "playCount": 0,
-      "score": 33
+      "score": 40
     },
     {
-      "rank": 8,
-      "songId": 2652412440,
-      "title": "星光下的梦想(《喜羊羊与灰太狼之兔年顶呱呱》动画电影插曲)",
-      "alias": "",
-      "artist": "郭易YoYo",
-      "album": "《喜羊羊与灰太狼》音乐原声带合辑",
-      "durationMs": 187005,
-      "playCount": 0,
-      "score": 33
-    },
-    {
-      "rank": 9,
+      "rank": 7,
       "songId": 2123807718,
       "title": "Color Your Night",
       "alias": "染上夜色",
@@ -140,65 +118,54 @@
       "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
       "durationMs": 227240,
       "playCount": 0,
-      "score": 33
+      "score": 40
+    },
+    {
+      "rank": 8,
+      "songId": 1930545400,
+      "title": "もうすぐ春なのに",
+      "alias": "尽管春天即将来临",
+      "artist": "熊木杏里",
+      "album": "もうすぐ春なのに",
+      "durationMs": 248000,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 9,
+      "songId": 1870469768,
+      "title": "老人と海",
+      "alias": "老人与海",
+      "artist": "ヨルシカ",
+      "album": "老人と海",
+      "durationMs": 255468,
+      "playCount": 0,
+      "score": 40
     },
     {
       "rank": 10,
-      "songId": 2090567800,
-      "title": "月光浴",
-      "alias": "剧场版动画《大雪海的凯纳 星球的信者》主题曲",
+      "songId": 1815109509,
+      "title": "嘘月",
+      "alias": "动画电影《想哭的我戴上了猫的面具》片尾曲",
       "artist": "ヨルシカ",
-      "album": "月光浴",
-      "durationMs": 248130,
+      "album": "創作",
+      "durationMs": 290445,
       "playCount": 0,
-      "score": 33
+      "score": 40
     },
     {
       "rank": 11,
-      "songId": 1974104377,
-      "title": "Overdose",
+      "songId": 1472480890,
+      "title": "群青",
       "alias": "",
-      "artist": "なとり",
-      "album": "Overdose",
-      "durationMs": 197093,
+      "artist": "YOASOBI",
+      "album": "群青",
+      "durationMs": 248444,
       "playCount": 0,
-      "score": 33
+      "score": 40
     },
     {
       "rank": 12,
-      "songId": 1824020871,
-      "title": "One Last Kiss",
-      "alias": "动画电影《新世纪福音战士新剧场版：终》主题曲",
-      "artist": "宇多田ヒカル",
-      "album": "One Last Kiss",
-      "durationMs": 252026,
-      "playCount": 0,
-      "score": 33
-    },
-    {
-      "rank": 13,
-      "songId": 1418131597,
-      "title": "风恋歌",
-      "alias": "“吹梦到西洲”日文特别限定曲",
-      "artist": "恋恋故人难 / 芝麻Mochi",
-      "album": "风恋歌",
-      "durationMs": 327945,
-      "playCount": 0,
-      "score": 33
-    },
-    {
-      "rank": 14,
-      "songId": 1382838382,
-      "title": "飛行艇",
-      "alias": "ANA「ひとには翼がある」篇CMソング",
-      "artist": "King Gnu",
-      "album": "飛行艇",
-      "durationMs": 260893,
-      "playCount": 0,
-      "score": 33
-    },
-    {
-      "rank": 15,
       "songId": 812400,
       "title": "PLANET",
       "alias": "",
@@ -206,10 +173,10 @@
       "album": "3ラムジ",
       "durationMs": 243400,
       "playCount": 0,
-      "score": 16
+      "score": 20
     },
     {
-      "rank": 16,
+      "rank": 13,
       "songId": 760058,
       "title": "Bloom of Youth",
       "alias": "风华正茂",
@@ -217,43 +184,10 @@
       "album": "クドわふたー オリジナル サウンドトラック",
       "durationMs": 148013,
       "playCount": 0,
-      "score": 16
+      "score": 20
     },
     {
-      "rank": 17,
-      "songId": 756701,
-      "title": "愛してる",
-      "alias": "我爱你",
-      "artist": "高鈴",
-      "album": "ヒビノウタ",
-      "durationMs": 318113,
-      "playCount": 0,
-      "score": 16
-    },
-    {
-      "rank": 18,
-      "songId": 746178,
-      "title": "僕にできること",
-      "alias": "我能做的事",
-      "artist": "HOW MERRY MARRY",
-      "album": "僕にできること",
-      "durationMs": 299666,
-      "playCount": 0,
-      "score": 16
-    },
-    {
-      "rank": 19,
-      "songId": 719079,
-      "title": "HANABI",
-      "alias": "TV动画《死神》ED7 / TVアニメ「BLEACH」ED7テーマ",
-      "artist": "いきものがかり",
-      "album": "HANABI",
-      "durationMs": 267400,
-      "playCount": 0,
-      "score": 16
-    },
-    {
-      "rank": 20,
+      "rank": 14,
       "songId": 643082,
       "title": "君がいればいい",
       "alias": "只要有你在",
@@ -261,7 +195,73 @@
       "album": "桜の木の下で",
       "durationMs": 205233,
       "playCount": 0,
-      "score": 16
+      "score": 20
+    },
+    {
+      "rank": 15,
+      "songId": 557581318,
+      "title": "夏、バス停、君を待つ",
+      "alias": "夏日、巴士站、静待你的身影",
+      "artist": "ヨルシカ",
+      "album": "負け犬にアンコールはいらない",
+      "durationMs": 116053,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 16,
+      "songId": 557579321,
+      "title": "ただ君に晴れ",
+      "alias": "仅予你的晴天",
+      "artist": "ヨルシカ",
+      "album": "負け犬にアンコールはいらない",
+      "durationMs": 198973,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 17,
+      "songId": 536622304,
+      "title": "Lemon",
+      "alias": "日剧《非自然死亡》主题曲",
+      "artist": "米津玄師",
+      "album": "Lemon",
+      "durationMs": 256000,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 18,
+      "songId": 523042017,
+      "title": "Into You",
+      "alias": "",
+      "artist": "Matisse & Sadko / Hanne Mjøen",
+      "album": "Into You",
+      "durationMs": 161538,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 19,
+      "songId": 512359198,
+      "title": "春雷",
+      "alias": "",
+      "artist": "米津玄師",
+      "album": "BOOTLEG",
+      "durationMs": 288949,
+      "playCount": 0,
+      "score": 20
+    },
+    {
+      "rank": 20,
+      "songId": 509720124,
+      "title": "夜、萤火虫和你",
+      "alias": "",
+      "artist": "AniFace",
+      "album": "夜、萤火虫和你",
+      "durationMs": 188943,
+      "playCount": 0,
+      "score": 20
     }
   ],
   "allTime": [
@@ -465,17 +465,6 @@
     },
     {
       "rank": 19,
-      "songId": 557581314,
-      "title": "負け犬にアンコールはいらない",
-      "alias": "败犬不需要安可",
-      "artist": "ヨルシカ",
-      "album": "負け犬にアンコールはいらない",
-      "durationMs": 234293,
-      "playCount": 0,
-      "score": 29
-    },
-    {
-      "rank": 20,
       "songId": 1466519472,
       "title": "レプリカント",
       "alias": "复制人 ",
@@ -483,7 +472,18 @@
       "album": "盗作",
       "durationMs": 217048,
       "playCount": 0,
-      "score": 29
+      "score": 30
+    },
+    {
+      "rank": 20,
+      "songId": 1387098936,
+      "title": "雨晴るる",
+      "alias": "雨后天晴",
+      "artist": "ヨルシカ",
+      "album": "エルマ",
+      "durationMs": 222756,
+      "playCount": 0,
+      "score": 30
     }
   ],
   "notes": "本周和累计听歌时长来自网易云“云村听歌足迹”接口。"
