@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-21T23:00:07.143Z",
+  "updatedAt": "2026-12-22T21:26:55.227Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,7 +15,7 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 81,
+    "weeklyMinutes": 143,
     "allTimeMinutes": 133787,
     "available": true,
     "source": "netease-listen-data",
@@ -67,6 +67,28 @@
     },
     {
       "rank": 3,
+      "songId": 2123807718,
+      "title": "Color Your Night",
+      "alias": "染上夜色",
+      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
+      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
+      "durationMs": 227240,
+      "playCount": 0,
+      "score": 60
+    },
+    {
+      "rank": 4,
+      "songId": 1930545400,
+      "title": "もうすぐ春なのに",
+      "alias": "尽管春天即将来临",
+      "artist": "熊木杏里",
+      "album": "もうすぐ春なのに",
+      "durationMs": 248000,
+      "playCount": 0,
+      "score": 60
+    },
+    {
+      "rank": 5,
       "songId": 1856210816,
       "title": "少年時代 (あの夏のルカver.)",
       "alias": "少年时代（那个夏天的Luca ver.）",
@@ -77,7 +99,7 @@
       "score": 60
     },
     {
-      "rank": 4,
+      "rank": 6,
       "songId": 1824020871,
       "title": "One Last Kiss",
       "alias": "动画电影《新世纪福音战士新剧场版：终》主题曲",
@@ -88,7 +110,7 @@
       "score": 60
     },
     {
-      "rank": 5,
+      "rank": 7,
       "songId": 1357953769,
       "title": "五月は花緑青の窓辺から",
       "alias": "五月 窗边的花绿青",
@@ -99,7 +121,7 @@
       "score": 60
     },
     {
-      "rank": 6,
+      "rank": 8,
       "songId": 518686034,
       "title": "戒烟",
       "alias": "",
@@ -110,29 +132,40 @@
       "score": 40
     },
     {
-      "rank": 7,
-      "songId": 2123807718,
-      "title": "Color Your Night",
-      "alias": "染上夜色",
-      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
-      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
-      "durationMs": 227240,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 8,
-      "songId": 1930545400,
-      "title": "もうすぐ春なのに",
-      "alias": "尽管春天即将来临",
-      "artist": "熊木杏里",
-      "album": "もうすぐ春なのに",
-      "durationMs": 248000,
-      "playCount": 0,
-      "score": 40
-    },
-    {
       "rank": 9,
+      "songId": 34613621,
+      "title": "Vagrant",
+      "alias": "",
+      "artist": "Feint / Veela",
+      "album": "Vagrant",
+      "durationMs": 268571,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 10,
+      "songId": 3355480210,
+      "title": "花も騒めく",
+      "alias": "花亦喧嚣",
+      "artist": "ヨルシカ",
+      "album": "二人称",
+      "durationMs": 220711,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 11,
+      "songId": 28018269,
+      "title": "Daisy",
+      "alias": "TV动画《境界的彼方》片尾曲； TVアニメ「境界の彼方」EDテーマ",
+      "artist": "R・O・N",
+      "album": "Daisy",
+      "durationMs": 274893,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 12,
       "songId": 1870469768,
       "title": "老人と海",
       "alias": "老人与海",
@@ -143,7 +176,7 @@
       "score": 40
     },
     {
-      "rank": 10,
+      "rank": 13,
       "songId": 1815109509,
       "title": "嘘月",
       "alias": "动画电影《想哭的我戴上了猫的面具》片尾曲",
@@ -154,7 +187,7 @@
       "score": 40
     },
     {
-      "rank": 11,
+      "rank": 14,
       "songId": 1472480890,
       "title": "群青",
       "alias": "",
@@ -165,18 +198,29 @@
       "score": 40
     },
     {
-      "rank": 12,
-      "songId": 812400,
-      "title": "PLANET",
+      "rank": 15,
+      "songId": 1416398986,
+      "title": "ユーモア",
+      "alias": "幽默 Humor",
+      "artist": "King Gnu",
+      "album": "CEREMONY",
+      "durationMs": 207426,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 16,
+      "songId": 857619,
+      "title": "深海少女",
       "alias": "",
-      "artist": "ラムジ",
-      "album": "3ラムジ",
-      "durationMs": 243400,
+      "artist": "のぶなが / ゆうゆ",
+      "album": "voices in a bottle ～海を越え届いた歌声～",
+      "durationMs": 216800,
       "playCount": 0,
       "score": 20
     },
     {
-      "rank": 13,
+      "rank": 17,
       "songId": 760058,
       "title": "Bloom of Youth",
       "alias": "风华正茂",
@@ -187,18 +231,7 @@
       "score": 20
     },
     {
-      "rank": 14,
-      "songId": 643082,
-      "title": "君がいればいい",
-      "alias": "只要有你在",
-      "artist": "つじあやの",
-      "album": "桜の木の下で",
-      "durationMs": 205233,
-      "playCount": 0,
-      "score": 20
-    },
-    {
-      "rank": 15,
+      "rank": 18,
       "songId": 557581318,
       "title": "夏、バス停、君を待つ",
       "alias": "夏日、巴士站、静待你的身影",
@@ -209,7 +242,7 @@
       "score": 20
     },
     {
-      "rank": 16,
+      "rank": 19,
       "songId": 557579321,
       "title": "ただ君に晴れ",
       "alias": "仅予你的晴天",
@@ -220,46 +253,13 @@
       "score": 20
     },
     {
-      "rank": 17,
-      "songId": 536622304,
-      "title": "Lemon",
-      "alias": "日剧《非自然死亡》主题曲",
-      "artist": "米津玄師",
-      "album": "Lemon",
-      "durationMs": 256000,
-      "playCount": 0,
-      "score": 20
-    },
-    {
-      "rank": 18,
-      "songId": 523042017,
-      "title": "Into You",
-      "alias": "",
-      "artist": "Matisse & Sadko / Hanne Mjøen",
-      "album": "Into You",
-      "durationMs": 161538,
-      "playCount": 0,
-      "score": 20
-    },
-    {
-      "rank": 19,
-      "songId": 512359198,
-      "title": "春雷",
-      "alias": "",
-      "artist": "米津玄師",
-      "album": "BOOTLEG",
-      "durationMs": 288949,
-      "playCount": 0,
-      "score": 20
-    },
-    {
       "rank": 20,
-      "songId": 509720124,
-      "title": "夜、萤火虫和你",
-      "alias": "",
-      "artist": "AniFace",
-      "album": "夜、萤火虫和你",
-      "durationMs": 188943,
+      "songId": 555142,
+      "title": "そばにいるね",
+      "alias": "留在我身边",
+      "artist": "青山テルマ / SoulJa",
+      "album": "そばにいるね",
+      "durationMs": 304906,
       "playCount": 0,
       "score": 20
     }
