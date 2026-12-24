@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-22T21:26:55.227Z",
+  "updatedAt": "2026-12-24T21:18:05.204Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,8 +15,8 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 143,
-    "allTimeMinutes": 133787,
+    "weeklyMinutes": 312,
+    "allTimeMinutes": 134001,
     "available": true,
     "source": "netease-listen-data",
     "endpoints": {
@@ -31,7 +31,7 @@
       "allTime": {
         "path": "totalDuration",
         "unit": "seconds",
-        "rawValue": 8027247
+        "rawValue": 8040067
       }
     },
     "validation": {
@@ -63,7 +63,7 @@
       "album": "雲を抜け風下へ私だけ",
       "durationMs": 238398,
       "playCount": 0,
-      "score": 80
+      "score": 100
     },
     {
       "rank": 3,
@@ -74,27 +74,27 @@
       "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
       "durationMs": 227240,
       "playCount": 0,
-      "score": 60
+      "score": 100
     },
     {
       "rank": 4,
+      "songId": 3355480210,
+      "title": "花も騒めく",
+      "alias": "花亦喧嚣",
+      "artist": "ヨルシカ",
+      "album": "二人称",
+      "durationMs": 220711,
+      "playCount": 0,
+      "score": 80
+    },
+    {
+      "rank": 5,
       "songId": 1930545400,
       "title": "もうすぐ春なのに",
       "alias": "尽管春天即将来临",
       "artist": "熊木杏里",
       "album": "もうすぐ春なのに",
       "durationMs": 248000,
-      "playCount": 0,
-      "score": 60
-    },
-    {
-      "rank": 5,
-      "songId": 1856210816,
-      "title": "少年時代 (あの夏のルカver.)",
-      "alias": "少年时代（那个夏天的Luca ver.）",
-      "artist": "suis",
-      "album": "少年時代 (あの夏のルカver.)",
-      "durationMs": 194213,
       "playCount": 0,
       "score": 60
     },
@@ -111,72 +111,28 @@
     },
     {
       "rank": 7,
-      "songId": 1357953769,
-      "title": "五月は花緑青の窓辺から",
-      "alias": "五月 窗边的花绿青",
+      "songId": 3319483197,
+      "title": "DARMA GRAND PRIX",
+      "alias": "",
       "artist": "ヨルシカ",
-      "album": "だから僕は音楽を辞めた",
-      "durationMs": 185132,
+      "album": "DARMA GRAND PRIX",
+      "durationMs": 259866,
       "playCount": 0,
-      "score": 60
+      "score": 40
     },
     {
       "rank": 8,
-      "songId": 518686034,
-      "title": "戒烟",
-      "alias": "",
-      "artist": "李荣浩",
-      "album": "戒烟",
-      "durationMs": 293875,
+      "songId": 1950112498,
+      "title": "ダンスホール",
+      "alias": "舞厅",
+      "artist": "Mrs. GREEN APPLE",
+      "album": "ダンスホール",
+      "durationMs": 199173,
       "playCount": 0,
       "score": 40
     },
     {
       "rank": 9,
-      "songId": 34613621,
-      "title": "Vagrant",
-      "alias": "",
-      "artist": "Feint / Veela",
-      "album": "Vagrant",
-      "durationMs": 268571,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 10,
-      "songId": 3355480210,
-      "title": "花も騒めく",
-      "alias": "花亦喧嚣",
-      "artist": "ヨルシカ",
-      "album": "二人称",
-      "durationMs": 220711,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 11,
-      "songId": 28018269,
-      "title": "Daisy",
-      "alias": "TV动画《境界的彼方》片尾曲； TVアニメ「境界の彼方」EDテーマ",
-      "artist": "R・O・N",
-      "album": "Daisy",
-      "durationMs": 274893,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 12,
-      "songId": 1870469768,
-      "title": "老人と海",
-      "alias": "老人与海",
-      "artist": "ヨルシカ",
-      "album": "老人と海",
-      "durationMs": 255468,
-      "playCount": 0,
-      "score": 40
-    },
-    {
-      "rank": 13,
       "songId": 1815109509,
       "title": "嘘月",
       "alias": "动画电影《想哭的我戴上了猫的面具》片尾曲",
@@ -187,24 +143,68 @@
       "score": 40
     },
     {
-      "rank": 14,
-      "songId": 1472480890,
-      "title": "群青",
-      "alias": "",
-      "artist": "YOASOBI",
-      "album": "群青",
-      "durationMs": 248444,
+      "rank": 10,
+      "songId": 1466519473,
+      "title": "花人局",
+      "alias": "花人局",
+      "artist": "ヨルシカ",
+      "album": "盗作",
+      "durationMs": 333704,
       "playCount": 0,
       "score": 40
     },
     {
-      "rank": 15,
+      "rank": 11,
       "songId": 1416398986,
       "title": "ユーモア",
       "alias": "幽默 Humor",
       "artist": "King Gnu",
       "album": "CEREMONY",
       "durationMs": 207426,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 12,
+      "songId": 1387099644,
+      "title": "憂一乗",
+      "alias": "仅有忧伤",
+      "artist": "ヨルシカ",
+      "album": "エルマ",
+      "durationMs": 272047,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 13,
+      "songId": 1387098936,
+      "title": "雨晴るる",
+      "alias": "雨后天晴",
+      "artist": "ヨルシカ",
+      "album": "エルマ",
+      "durationMs": 222756,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 14,
+      "songId": 1361336636,
+      "title": "Come Back To Me",
+      "alias": "",
+      "artist": "宇多田ヒカル",
+      "album": "This Is The One",
+      "durationMs": 237946,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 15,
+      "songId": 1357953769,
+      "title": "五月は花緑青の窓辺から",
+      "alias": "五月 窗边的花绿青",
+      "artist": "ヨルシカ",
+      "album": "だから僕は音楽を辞めた",
+      "durationMs": 185132,
       "playCount": 0,
       "score": 40
     },
@@ -221,45 +221,45 @@
     },
     {
       "rank": 17,
-      "songId": 760058,
-      "title": "Bloom of Youth",
-      "alias": "风华正茂",
-      "artist": "清水淳一 / Key Sounds Label",
-      "album": "クドわふたー オリジナル サウンドトラック",
-      "durationMs": 148013,
+      "songId": 857606,
+      "title": "パズル",
+      "alias": "拼图",
+      "artist": "ENE",
+      "album": "voices in a bottle ～海を越え届いた歌声～",
+      "durationMs": 265640,
       "playCount": 0,
       "score": 20
     },
     {
       "rank": 18,
-      "songId": 557581318,
-      "title": "夏、バス停、君を待つ",
-      "alias": "夏日、巴士站、静待你的身影",
-      "artist": "ヨルシカ",
-      "album": "負け犬にアンコールはいらない",
-      "durationMs": 116053,
+      "songId": 794080,
+      "title": "Re:make",
+      "alias": "",
+      "artist": "ONE OK ROCK",
+      "album": "Re:make / NO SCARED",
+      "durationMs": 203133,
       "playCount": 0,
       "score": 20
     },
     {
       "rank": 19,
-      "songId": 557579321,
-      "title": "ただ君に晴れ",
-      "alias": "仅予你的晴天",
-      "artist": "ヨルシカ",
-      "album": "負け犬にアンコールはいらない",
-      "durationMs": 198973,
+      "songId": 769651,
+      "title": "Standing Bird",
+      "alias": "",
+      "artist": "LOVE PSYCHEDELICO",
+      "album": "This is LOVE PSYCHEDELICO",
+      "durationMs": 300973,
       "playCount": 0,
       "score": 20
     },
     {
       "rank": 20,
-      "songId": 555142,
-      "title": "そばにいるね",
-      "alias": "留在我身边",
-      "artist": "青山テルマ / SoulJa",
-      "album": "そばにいるね",
-      "durationMs": 304906,
+      "songId": 740558,
+      "title": "今晩はお月さん",
+      "alias": "今晚月色真好",
+      "artist": "ハンバート ハンバート",
+      "album": "今晩はお月さん",
+      "durationMs": 224522,
       "playCount": 0,
       "score": 20
     }
@@ -322,23 +322,23 @@
     },
     {
       "rank": 6,
-      "songId": 431259256,
-      "title": "カタオモイ",
-      "alias": "单相思",
-      "artist": "Aimer",
-      "album": "daydream",
-      "durationMs": 207934,
-      "playCount": 0,
-      "score": 43
-    },
-    {
-      "rank": 7,
       "songId": 1815109506,
       "title": "強盗と花束",
       "alias": "强盗与花束",
       "artist": "ヨルシカ",
       "album": "創作",
       "durationMs": 190319,
+      "playCount": 0,
+      "score": 43
+    },
+    {
+      "rank": 7,
+      "songId": 431259256,
+      "title": "カタオモイ",
+      "alias": "单相思",
+      "artist": "Aimer",
+      "album": "daydream",
+      "durationMs": 207934,
       "playCount": 0,
       "score": 43
     },
@@ -384,7 +384,7 @@
       "album": "エヴリー・セカンド (ジャパニーズ・ヴァージョン)",
       "durationMs": 182500,
       "playCount": 0,
-      "score": 34
+      "score": 35
     },
     {
       "rank": 12,
@@ -454,6 +454,17 @@
     },
     {
       "rank": 18,
+      "songId": 1387098936,
+      "title": "雨晴るる",
+      "alias": "雨后天晴",
+      "artist": "ヨルシカ",
+      "album": "エルマ",
+      "durationMs": 222756,
+      "playCount": 0,
+      "score": 30
+    },
+    {
+      "rank": 19,
       "songId": 1810759765,
       "title": "春泥棒",
       "alias": "盗春者",
@@ -464,24 +475,13 @@
       "score": 30
     },
     {
-      "rank": 19,
+      "rank": 20,
       "songId": 1466519472,
       "title": "レプリカント",
       "alias": "复制人 ",
       "artist": "ヨルシカ",
       "album": "盗作",
       "durationMs": 217048,
-      "playCount": 0,
-      "score": 30
-    },
-    {
-      "rank": 20,
-      "songId": 1387098936,
-      "title": "雨晴るる",
-      "alias": "雨后天晴",
-      "artist": "ヨルシカ",
-      "album": "エルマ",
-      "durationMs": 222756,
       "playCount": 0,
       "score": 30
     }
