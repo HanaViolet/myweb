@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-24T21:18:05.204Z",
+  "updatedAt": "2026-12-25T21:18:34.885Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,8 +15,8 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 312,
-    "allTimeMinutes": 134001,
+    "weeklyMinutes": 342,
+    "allTimeMinutes": 134019,
     "available": true,
     "source": "netease-listen-data",
     "endpoints": {
@@ -31,7 +31,7 @@
       "allTime": {
         "path": "totalDuration",
         "unit": "seconds",
-        "rawValue": 8040067
+        "rawValue": 8041163
       }
     },
     "validation": {
@@ -67,23 +67,23 @@
     },
     {
       "rank": 3,
-      "songId": 2123807718,
-      "title": "Color Your Night",
-      "alias": "染上夜色",
-      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
-      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
-      "durationMs": 227240,
-      "playCount": 0,
-      "score": 100
-    },
-    {
-      "rank": 4,
       "songId": 3355480210,
       "title": "花も騒めく",
       "alias": "花亦喧嚣",
       "artist": "ヨルシカ",
       "album": "二人称",
       "durationMs": 220711,
+      "playCount": 0,
+      "score": 80
+    },
+    {
+      "rank": 4,
+      "songId": 2123807718,
+      "title": "Color Your Night",
+      "alias": "染上夜色",
+      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
+      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
+      "durationMs": 227240,
       "playCount": 0,
       "score": 80
     },
@@ -100,12 +100,12 @@
     },
     {
       "rank": 6,
-      "songId": 1824020871,
-      "title": "One Last Kiss",
-      "alias": "动画电影《新世纪福音战士新剧场版：终》主题曲",
-      "artist": "宇多田ヒカル",
-      "album": "One Last Kiss",
-      "durationMs": 252026,
+      "songId": 1890402858,
+      "title": "Radiant",
+      "alias": "耀光",
+      "artist": "塞壬唱片-MSR / Forts",
+      "album": "Radiant",
+      "durationMs": 252272,
       "playCount": 0,
       "score": 60
     },
@@ -133,6 +133,28 @@
     },
     {
       "rank": 9,
+      "songId": 1866654479,
+      "title": "ラブレター",
+      "alias": "情书",
+      "artist": "YOASOBI",
+      "album": "ラブレター",
+      "durationMs": 212400,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 10,
+      "songId": 1824020871,
+      "title": "One Last Kiss",
+      "alias": "动画电影《新世纪福音战士新剧场版：终》主题曲",
+      "artist": "宇多田ヒカル",
+      "album": "One Last Kiss",
+      "durationMs": 252026,
+      "playCount": 0,
+      "score": 40
+    },
+    {
+      "rank": 11,
       "songId": 1815109509,
       "title": "嘘月",
       "alias": "动画电影《想哭的我戴上了猫的面具》片尾曲",
@@ -143,7 +165,7 @@
       "score": 40
     },
     {
-      "rank": 10,
+      "rank": 12,
       "songId": 1466519473,
       "title": "花人局",
       "alias": "花人局",
@@ -154,7 +176,7 @@
       "score": 40
     },
     {
-      "rank": 11,
+      "rank": 13,
       "songId": 1416398986,
       "title": "ユーモア",
       "alias": "幽默 Humor",
@@ -165,7 +187,7 @@
       "score": 40
     },
     {
-      "rank": 12,
+      "rank": 14,
       "songId": 1387099644,
       "title": "憂一乗",
       "alias": "仅有忧伤",
@@ -176,7 +198,7 @@
       "score": 40
     },
     {
-      "rank": 13,
+      "rank": 15,
       "songId": 1387098936,
       "title": "雨晴るる",
       "alias": "雨后天晴",
@@ -187,18 +209,18 @@
       "score": 40
     },
     {
-      "rank": 14,
-      "songId": 1361336636,
-      "title": "Come Back To Me",
-      "alias": "",
+      "rank": 16,
+      "songId": 1361336637,
+      "title": "Merry Christmas Mr. Lawrence - FYI",
+      "alias": "メリークリスマス・ミスター・ローレンス-FYI",
       "artist": "宇多田ヒカル",
       "album": "This Is The One",
-      "durationMs": 237946,
+      "durationMs": 229560,
       "playCount": 0,
       "score": 40
     },
     {
-      "rank": 15,
+      "rank": 17,
       "songId": 1357953769,
       "title": "五月は花緑青の窓辺から",
       "alias": "五月 窗边的花绿青",
@@ -209,7 +231,7 @@
       "score": 40
     },
     {
-      "rank": 16,
+      "rank": 18,
       "songId": 857619,
       "title": "深海少女",
       "alias": "",
@@ -220,7 +242,7 @@
       "score": 20
     },
     {
-      "rank": 17,
+      "rank": 19,
       "songId": 857606,
       "title": "パズル",
       "alias": "拼图",
@@ -231,35 +253,13 @@
       "score": 20
     },
     {
-      "rank": 18,
+      "rank": 20,
       "songId": 794080,
       "title": "Re:make",
       "alias": "",
       "artist": "ONE OK ROCK",
       "album": "Re:make / NO SCARED",
       "durationMs": 203133,
-      "playCount": 0,
-      "score": 20
-    },
-    {
-      "rank": 19,
-      "songId": 769651,
-      "title": "Standing Bird",
-      "alias": "",
-      "artist": "LOVE PSYCHEDELICO",
-      "album": "This is LOVE PSYCHEDELICO",
-      "durationMs": 300973,
-      "playCount": 0,
-      "score": 20
-    },
-    {
-      "rank": 20,
-      "songId": 740558,
-      "title": "今晩はお月さん",
-      "alias": "今晚月色真好",
-      "artist": "ハンバート ハンバート",
-      "album": "今晩はお月さん",
-      "durationMs": 224522,
       "playCount": 0,
       "score": 20
     }
