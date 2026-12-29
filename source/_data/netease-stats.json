@@ -3,7 +3,7 @@
   "profileUrl": "https://music.163.com/#/user/home?id=1441471952",
   "source": "NetEase Cloud Music public play record API",
   "endpoint": "/api/v1/play/record",
-  "updatedAt": "2026-12-29T00:38:50.354Z",
+  "updatedAt": "2026-12-29T22:12:33.505Z",
   "timezone": "Asia/Shanghai",
   "rankLimit": 20,
   "scrape": {
@@ -15,7 +15,7 @@
     "message": "Cookie 页面和接口均未返回播放次数，已回退公开接口。"
   },
   "duration": {
-    "weeklyMinutes": 33,
+    "weeklyMinutes": 40,
     "allTimeMinutes": 134086,
     "available": true,
     "source": "netease-listen-data",
@@ -56,28 +56,6 @@
     },
     {
       "rank": 2,
-      "songId": 2123807718,
-      "title": "Color Your Night",
-      "alias": "染上夜色",
-      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
-      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
-      "durationMs": 227240,
-      "playCount": 0,
-      "score": 66
-    },
-    {
-      "rank": 3,
-      "songId": 3447749509,
-      "title": "雲を抜け風下へ私だけ",
-      "alias": "TV动画《药屋少女的呢喃 第三季》片头曲",
-      "artist": "ヨルシカ",
-      "album": "雲を抜け風下へ私だけ",
-      "durationMs": 238398,
-      "playCount": 0,
-      "score": 50
-    },
-    {
-      "rank": 4,
       "songId": 3355480210,
       "title": "花も騒めく",
       "alias": "花亦喧嚣",
@@ -85,7 +63,29 @@
       "album": "二人称",
       "durationMs": 220711,
       "playCount": 0,
-      "score": 50
+      "score": 57
+    },
+    {
+      "rank": 3,
+      "songId": 2123807718,
+      "title": "Color Your Night",
+      "alias": "染上夜色",
+      "artist": "Lotus Juice / 高橋あず美 / アトラスサウンドチーム / ATLUS GAME MUSIC",
+      "album": "ペルソナ3 リロード オリジナル・サウンドトラック",
+      "durationMs": 227240,
+      "playCount": 0,
+      "score": 57
+    },
+    {
+      "rank": 4,
+      "songId": 3447749509,
+      "title": "雲を抜け風下へ私だけ",
+      "alias": "TV动画《药屋少女的呢喃 第三季》片头曲",
+      "artist": "ヨルシカ",
+      "album": "雲を抜け風下へ私だけ",
+      "durationMs": 238398,
+      "playCount": 0,
+      "score": 42
     },
     {
       "rank": 5,
@@ -96,7 +96,7 @@
       "album": "夏至未至 影视原声带",
       "durationMs": 284000,
       "playCount": 0,
-      "score": 33
+      "score": 28
     },
     {
       "rank": 6,
@@ -107,7 +107,7 @@
       "album": "DARMA GRAND PRIX",
       "durationMs": 259866,
       "playCount": 0,
-      "score": 33
+      "score": 28
     },
     {
       "rank": 7,
@@ -118,7 +118,7 @@
       "album": "《喜羊羊与灰太狼》音乐原声带合辑",
       "durationMs": 187005,
       "playCount": 0,
-      "score": 33
+      "score": 28
     },
     {
       "rank": 8,
@@ -129,7 +129,7 @@
       "album": "ラブレター",
       "durationMs": 212400,
       "playCount": 0,
-      "score": 33
+      "score": 28
     },
     {
       "rank": 9,
@@ -140,7 +140,7 @@
       "album": "This Is The One",
       "durationMs": 229560,
       "playCount": 0,
-      "score": 33
+      "score": 28
     },
     {
       "rank": 10,
@@ -151,7 +151,7 @@
       "album": "voices in a bottle ～海を越え届いた歌声～",
       "durationMs": 216800,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 11,
@@ -162,7 +162,7 @@
       "album": "voices in a bottle ～海を越え届いた歌声～",
       "durationMs": 265640,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 12,
@@ -173,7 +173,7 @@
       "album": "Re:make / NO SCARED",
       "durationMs": 203133,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 13,
@@ -184,7 +184,7 @@
       "album": "This is LOVE PSYCHEDELICO",
       "durationMs": 300973,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 14,
@@ -195,7 +195,7 @@
       "album": "今晩はお月さん",
       "durationMs": 224522,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 15,
@@ -206,7 +206,7 @@
       "album": "green",
       "durationMs": 245200,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 16,
@@ -217,7 +217,7 @@
       "album": "そばにいるね",
       "durationMs": 304906,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 17,
@@ -228,7 +228,7 @@
       "album": "One more time, One more chance",
       "durationMs": 334266,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 18,
@@ -239,7 +239,7 @@
       "album": "BOOTLEG",
       "durationMs": 288949,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 19,
@@ -250,7 +250,7 @@
       "album": "願い E.P.",
       "durationMs": 224954,
       "playCount": 0,
-      "score": 16
+      "score": 14
     },
     {
       "rank": 20,
@@ -261,7 +261,7 @@
       "album": "願い E.P.",
       "durationMs": 340426,
       "playCount": 0,
-      "score": 16
+      "score": 14
     }
   ],
   "allTime": [
